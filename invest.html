@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investment Plans — ArbiPro</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ─── ADVANCED 3D YIELD VISUALIZER AND LAYOUT STYLING ─── */
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  width: 100%;
+}
+
+.visualizer-viewport {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visualizer-3d-card {
+  position: relative;
+  width: 380px;
+  height: 380px;
+  background: rgba(8, 22, 45, 0.45);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  border-radius: 24px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 212, 255, 0.1);
+  transform-style: preserve-3d;
+  transform: rotateX(25deg) rotateY(-25deg);
+  transition: transform 0.1s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  backdrop-filter: blur(15px);
+}
+
+/* Vector grid at the base */
+.laser-grid-base {
+  position: absolute;
+  bottom: 40px;
+  width: 280px;
+  height: 280px;
+  background-image: 
+    linear-gradient(rgba(0, 212, 255, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.15) 1px, transparent 1px);
+  background-size: 20px 20px;
+  transform: rotateX(80deg) translateZ(-40px);
+  mask-image: radial-gradient(circle, black 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle, black 40%, transparent 80%);
+  animation: gridOscillate 6s ease-in-out infinite alternate;
+}
+
+@keyframes gridOscillate {
+  0% { transform: rotateX(80deg) translateZ(-40px) scale(0.95); opacity: 0.6; }
+  100% { transform: rotateX(80deg) translateZ(-30px) scale(1.05); opacity: 1; }
+}
+
+/* 3D Columns Container */
+.columns-container {
+  position: absolute;
+  display: flex;
+  gap: 20px;
+  align-items: flex-end;
+  justify-content: center;
+  width: 280px;
+  height: 180px;
+  transform: translateZ(30px);
+  transform-style: preserve-3d;
+}
+
+/* 3D Glass Bar Column */
+.yield-column {
+  position: relative;
+  width: 44px;
+  height: 40px; /* managed by JS */
+  background: rgba(0, 212, 255, 0.08);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  transform-style: preserve-3d;
+  transition: height 0.6s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.4s, border-color 0.4s;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.05);
+}
+
+.yield-column.active {
+  background: rgba(0, 245, 160, 0.18);
+  border-color: rgba(0, 245, 160, 0.6);
+  box-shadow: 0 0 25px rgba(0, 245, 160, 0.25);
+}
+
+/* 3D side panels for yield columns */
+.yield-column::before {
+  content: '';
+  position: absolute;
+  top: 0; right: -8px; bottom: 0;
+  width: 8px;
+  background: rgba(0, 212, 255, 0.15);
+  transform: skewY(45deg);
+  transform-origin: left;
+  transition: background 0.4s;
+}
+.yield-column.active::before {
+  background: rgba(0, 245, 160, 0.25);
+}
+
+.yield-column::after {
+  content: '';
+  position: absolute;
+  top: -8px; left: 0; right: 0;
+  height: 8px;
+  background: rgba(0, 212, 255, 0.2);
+  transform: skewX(45deg);
+  transform-origin: bottom;
+  transition: background 0.4s;
+}
+.yield-column.active::after {
+  background: rgba(0, 245, 160, 0.35);
+}
+
+/* Labels below columns */
+.column-label {
+  position: absolute;
+  bottom: -32px;
+  width: 100%;
+  text-align: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.yield-column.active .column-label {
+  color: var(--green);
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(0, 245, 160, 0.3);
+}
+
+/* Yield badge floating on top of column */
+.yield-badge-3d {
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  transform: translateX(-50%) translateZ(15px);
+  background: rgba(4, 13, 26, 0.95);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  color: var(--cyan);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0.7;
+  transition: all 0.4s;
+}
+
+.yield-column.active .yield-badge-3d {
+  border-color: var(--green);
+  color: var(--green);
+  box-shadow: 0 0 10px rgba(0, 245, 160, 0.2);
+  opacity: 1;
+  transform: translateX(-50%) translateZ(25px) scale(1.1);
+}
+
+/* Vector floating assets */
+.floating-vector-asset {
+  position: absolute;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.vector-coin {
+  top: 50px;
+  left: 40px;
+  animation: floatAssetCoin 4s ease-in-out infinite alternate;
+}
+.vector-shield {
+  top: 60px;
+  right: 40px;
+  animation: floatAssetShield 4.5s ease-in-out infinite alternate-reverse;
+}
+.vector-nodes {
+  bottom: 70px;
+  right: 50px;
+  animation: floatAssetNodes 5s ease-in-out infinite alternate;
+}
+
+@keyframes floatAssetCoin {
+  0% { transform: translateY(0px) rotateY(0deg) translateZ(40px); }
+  100% { transform: translateY(-12px) rotateY(15deg) translateZ(50px); }
+}
+@keyframes floatAssetShield {
+  0% { transform: translateY(0px) rotateY(0deg) translateZ(40px); }
+  100% { transform: translateY(-12px) rotateY(-15deg) translateZ(50px); }
+}
+@keyframes floatAssetNodes {
+  0% { transform: translateY(0px) translateZ(30px); }
+  100% { transform: translateY(-10px) translateZ(45px); }
+}
+
+.visualizer-card-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.05), transparent 70%);
+  pointer-events: none;
+}
+
+@media(max-width: 1100px) {
+  .calc-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .visualizer-viewport {
+    height: 400px;
+  }
+}
+
+.vector-trend {
+  top: 130px;
+  left: 60px;
+  animation: floatAssetTrend 5.5s ease-in-out infinite alternate-reverse;
+}
+@keyframes floatAssetTrend {
+  0% { transform: translateY(0px) rotateY(-10deg) translateZ(45px); }
+  100% { transform: translateY(-15px) rotateY(10deg) translateZ(60px); }
+}
+
+/* ─── INVESTMENT TIERS SHOWCASE STYLING ─── */
+.tiers-section {
+  background: var(--dark);
+  padding: 100px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  width: 100%;
+  margin-top: 50px;
+}
+
+.plan-card-3d {
+  position: relative;
+  background: rgba(8, 22, 45, 0.45);
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  border-radius: 24px;
+  padding: 32px 24px;
+  text-align: center;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  overflow: hidden;
+  backdrop-filter: blur(15px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 480px;
+}
+
+.plan-card-3d::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.plan-card-3d.tier-starter {
+  --tier-color: #00d4ff;
+  --tier-shadow: rgba(0, 212, 255, 0.25);
+  --tier-bg-glow: rgba(0, 212, 255, 0.03);
+}
+
+.plan-card-3d.tier-advanced {
+  --tier-color: #9b5de5;
+  --tier-shadow: rgba(155, 93, 229, 0.25);
+  --tier-bg-glow: rgba(155, 93, 229, 0.03);
+}
+
+.plan-card-3d.tier-premium {
+  --tier-color: #ff007f;
+  --tier-shadow: rgba(255, 0, 127, 0.25);
+  --tier-bg-glow: rgba(255, 0, 127, 0.03);
+}
+
+.plan-card-3d.tier-institutional {
+  --tier-color: #00f5a0;
+  --tier-shadow: rgba(0, 245, 160, 0.25);
+  --tier-bg-glow: rgba(0, 245, 160, 0.03);
+}
+
+.plan-card-3d:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--tier-color);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px var(--tier-shadow);
+  background: rgba(8, 22, 45, 0.6);
+}
+
+.plan-card-3d .card-vector-wrap {
+  transform: translateZ(50px);
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  transition: transform 0.4s;
+}
+
+.plan-card-3d:hover .card-vector-wrap {
+  transform: translateZ(70px) rotateY(10deg);
+  border-color: var(--tier-color);
+  background: var(--tier-bg-glow);
+  box-shadow: 0 0 20px var(--tier-bg-glow);
+}
+
+.plan-card-3d .plan-name {
+  transform: translateZ(40px);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin-top: 10px;
+}
+
+.plan-card-3d:hover .plan-name {
+  color: var(--tier-color);
+}
+
+.plan-card-3d .plan-yield {
+  transform: translateZ(45px);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text);
+  margin: 8px 0;
+  letter-spacing: -0.5px;
+}
+
+.plan-card-3d .plan-yield span {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted2);
+  letter-spacing: 0.5px;
+}
+
+.plan-card-3d .plan-limits {
+  transform: translateZ(35px);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 15px;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.plan-card-3d .plan-features {
+  transform: translateZ(30px);
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--muted2);
+  text-align: left;
+  width: 100%;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plan-card-3d .plan-features li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.plan-card-3d .plan-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--tier-color);
+  font-weight: bold;
+}
+
+.plan-card-3d .btn-select-plan {
+  transform: translateZ(50px);
+  width: 100%;
+  padding: 10px 15px;
+  font-size: 0.82rem;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 15px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.plan-card-3d:hover .btn-select-plan {
+  background: var(--tier-color);
+  border-color: var(--tier-color);
+  color: var(--deep);
+  box-shadow: 0 0 15px var(--tier-shadow);
+}
+
+@media(max-width: 1100px) {
+  .tiers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  .tiers-grid {
+    grid-template-columns: 1fr;
+  }
+  .plan-card-3d {
+    height: auto;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Interactive 3D Background Canvas -->
+<canvas id="bg-canvas-3d"></canvas>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="logo-link"><div class="logo">ArbiPro</div></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    
+    <!-- Dropdown: About us -->
+    <div class="dropdown">
+      <div class="dropdown-trigger">About us</div>
+      <div class="dropdown-menu">
+        <a href="about.html" class="dropdown-item">About company</a>
+        <a href="about.html#why" class="dropdown-item">Why us</a>
+        <a href="transactions.html" class="dropdown-item">Arbitration transactions</a>
+        <a href="documents.html" class="dropdown-item">Documents</a>
+      </div>
+    </div>
+    
+    <a href="invest.html">Invest</a>
+    <a href="partners.html">For partners</a>
+    
+    <!-- Dropdown: Learn -->
+    <div class="dropdown">
+      <div class="dropdown-trigger">Learn</div>
+      <div class="dropdown-menu">
+        <a href="learn.html" class="dropdown-item">Guide</a>
+        <a href="learn.html#about" class="dropdown-item">About arbitration</a>
+        <a href="learn.html#faq" class="dropdown-item">FAQ</a>
+      </div>
+    </div>
+    
+    <a href="contact.html">Contacts</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-outline" onclick="alert('Sign In')">Sign In</button>
+    <button class="btn-primary" onclick="alert('Get Started')">Get Started →</button>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-header" id="home" style="position:relative; overflow:hidden;">
+  <!-- Antigravity Cursor Canvas -->
+  <canvas id="cursor-canvas"></canvas>
+  
+  <div class="max-w" style="position:relative; z-index:2;">
+    <div class="section-label">PROFIT MAXIMIZER</div>
+    <h1 class="section-title reveal">Premium <span class="grad">Yield Planner</span></h1>
+    <p class="section-sub reveal">Maximize your cryptocurrency capital through high-velocity AI-driven arbitrage splits. Zero trading experience required.</p>
+  </div>
+</section>
+
+<!-- ═══ CALCULATOR SECTION ═══ -->
+<section class="calculator-section" style="background:var(--deep); padding:90px 48px;">
+  <div class="max-w">
+    <div class="section-label">EARNINGS PLANNER</div>
+    <div class="section-title reveal">Calculate Your <span class="grad">Arbitrage Yield</span></div>
+    <div class="section-sub reveal">Input your investment capital and selection term to estimate premium returns generated by our quantitative algorithms.</div>
+    
+    <div class="calc-grid">
+      <!-- Left column: Yield Calculator -->
+      <div class="calculator-wrap reveal">
+        <div class="calc-field">
+          <label>DEPOSIT AMOUNT (USDT)</label>
+          <div class="calc-input-wrap">
+            <span>$</span>
+            <input type="number" id="calcAmount" value="5000" min="100" max="500000" oninput="syncSlider(this.value)">
+          </div>
+          <input type="range" id="calcSlider" class="calc-slider" min="100" max="100000" step="100" value="5000" oninput="syncInput(this.value)">
+        </div>
+        
+        <div class="calc-field">
+          <label>INVESTMENT PERIOD (DAYS)</label>
+          <input type="range" id="daysSlider" class="calc-slider" min="10" max="365" step="5" value="90" oninput="updateDays(this.value)">
+          <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:0.8rem; color:var(--muted2);">
+            <span id="daysDisplay">90 Days</span>
+            <span>Max 365 Days</span>
+          </div>
+        </div>
+        
+        <div class="calc-results">
+          <div class="calc-res-card">
+            <div class="calc-res-label">DAILY PROFIT (EST)</div>
+            <div class="calc-res-val" id="dailyProfit">$85.00</div>
+          </div>
+          <div class="calc-res-card">
+            <div class="calc-res-label">TOTAL RETURN (EST)</div>
+            <div class="calc-res-val" id="totalProfit" style="color:var(--cyan)">$12,650.00</div>
+          </div>
+        </div>
+        
+        <div style="margin-top:30px; text-align:center;">
+          <button class="btn-primary" style="width:100%; padding:15px;" onclick="alert('Confirming Investment Route')">Open Investment Plan Now</button>
+        </div>
+      </div>
+
+      <!-- Right column: Dynamic 3D Hologram Projection with Vectors -->
+      <div class="visualizer-viewport reveal">
+        <div class="visualizer-3d-card">
+          <div class="visualizer-card-glow"></div>
+          
+          <!-- Base Scanning Grid -->
+          <div class="laser-grid-base"></div>
+          
+          <!-- Premium Custom SVG Vector Coin -->
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" class="floating-vector-asset vector-coin">
+            <circle cx="24" cy="24" r="20" stroke="url(#coinGrad)" stroke-width="1.5" stroke-dasharray="4 2"/>
+            <circle cx="24" cy="24" r="16" fill="rgba(0, 212, 255, 0.05)" stroke="rgba(0, 212, 255, 0.2)" stroke-width="1"/>
+            <path d="M24 13V35M17 19H31M19 27H29" stroke="#00d4ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="coinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00d4ff"/>
+                <stop offset="100%" stop-color="#00ffcc"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          
+          <!-- Premium Custom SVG Vector Shield -->
+          <svg width="44" height="48" viewBox="0 0 44 48" fill="none" class="floating-vector-asset vector-shield">
+            <path d="M22 4C22 4 34 8 38 12C38 24 32 38 22 44C12 38 6 24 6 12C10 8 22 4 22 4Z" fill="rgba(0, 245, 160, 0.05)" stroke="url(#shieldGrad)" stroke-width="1.5"/>
+            <path d="M22 13V35M15 22L22 15L29 22" stroke="#00f5a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00f5a0"/>
+                <stop offset="100%" stop-color="#00ffcc"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          
+          <!-- Premium Custom SVG Vector Neural Nodes -->
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none" class="floating-vector-asset vector-nodes">
+            <circle cx="15" cy="15" r="4" fill="#00d4ff" filter="drop-shadow(0 0 5px #00d4ff)"/>
+            <circle cx="45" cy="15" r="4" fill="#ff9ff3" filter="drop-shadow(0 0 5px #ff9ff3)"/>
+            <circle cx="30" cy="45" r="4" fill="#00f5a0" filter="drop-shadow(0 0 5px #00f5a0)"/>
+            <path d="M15 15L45 15M45 15L30 45M30 45L15 15" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="2 2"/>
+          </svg>
+          
+          <!-- Premium Custom SVG Vector Arbitrage Spreads Trend -->
+          <svg width="54" height="40" viewBox="0 0 54 40" fill="none" class="floating-vector-asset vector-trend">
+            <path d="M4 36L18 22L30 30L50 6" stroke="url(#trendGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="drop-shadow(0 0 8px rgba(0, 212, 255, 0.4))"/>
+            <path d="M40 6H50V16" stroke="#00d4ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="trendGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00d4ff"/>
+                <stop offset="100%" stop-color="#00ffcc"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          
+          <!-- Columns Container -->
+          <div class="columns-container">
+            <!-- Column Starter -->
+            <div class="yield-column" id="col-starter">
+              <div class="yield-badge-3d">1.1%</div>
+              <div class="column-label">STARTER</div>
+            </div>
+            <!-- Column Advanced -->
+            <div class="yield-column" id="col-advanced">
+              <div class="yield-badge-3d">1.4%</div>
+              <div class="column-label">ADVANCED</div>
+            </div>
+            <!-- Column Premium -->
+            <div class="yield-column" id="col-premium">
+              <div class="yield-badge-3d">1.8%</div>
+              <div class="column-label">PREMIUM</div>
+            </div>
+            <!-- Column Institutional -->
+            <div class="yield-column" id="col-institutional">
+              <div class="yield-badge-3d">2.2%</div>
+              <div class="column-label">INST</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INVESTMENT TIERS SECTION ═══ -->
+<section class="tiers-section" id="plans">
+  <div class="max-w">
+    <div class="section-label">QUANTITATIVE MODELS</div>
+    <div class="section-title reveal">Select Your <span class="grad">Arbitrage Tier</span></div>
+    <div class="section-sub reveal">Our algorithmic architecture scales dynamically. Pick a tier to deploy capital across high-velocity flash-loan pathways.</div>
+    
+    <div class="tiers-grid">
+      <!-- Starter Card -->
+      <div class="plan-card-3d tier-starter reveal" onclick="selectPlan(500)">
+        <div class="card-vector-wrap">
+          <svg width="60" height="60" viewBox="0 0 64 64" fill="none">
+            <path d="M32 10C32 10 40 22 40 34C40 46 32 50 32 50C32 50 24 46 24 34C24 22 32 10 32 10Z" stroke="#00d4ff" stroke-width="2.5" stroke-linejoin="round" fill="rgba(0,212,255,0.05)"/>
+            <path d="M32 20V26M32 32H32.01" stroke="#00ffcc" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M24 38C20 40 18 46 18 46M40 38C44 40 46 46 46 46" stroke="#00d4ff" stroke-width="2" stroke-linecap="round"/>
+            <path d="M28 50L32 58L36 50" stroke="#00ffcc" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="plan-name">Starter Plan</div>
+        <div class="plan-yield">1.1% <span>/ Daily</span></div>
+        <div class="plan-limits">Limits: $100 - $999 USDT</div>
+        <ul class="plan-features">
+          <li>Standard Arbitrage Lanes</li>
+          <li>24/7 Dedicated Support</li>
+          <li>Daily Profit Settlement</li>
+          <li>Standard Pool Access</li>
+        </ul>
+        <button class="btn-select-plan">Select &amp; Simulate</button>
+      </div>
+
+      <!-- Advanced Card -->
+      <div class="plan-card-3d tier-advanced reveal" onclick="selectPlan(2500)">
+        <div class="card-vector-wrap">
+          <svg width="60" height="60" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="22" stroke="#9b5de5" stroke-width="2.5" stroke-dasharray="32 12" fill="rgba(155,93,229,0.05)"/>
+            <circle cx="32" cy="32" r="14" stroke="#ff00ff" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <path d="M32 32L44 20" stroke="#9b5de5" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="3" fill="#ff00ff"/>
+            <path d="M12 32H6M58 32H52" stroke="#9b5de5" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="plan-name">Advanced Plan</div>
+        <div class="plan-yield">1.4% <span>/ Daily</span></div>
+        <div class="plan-limits">Limits: $1,000 - $4,999 USDT</div>
+        <ul class="plan-features">
+          <li>Priority Arbitrage Lanes</li>
+          <li>Triangular Flow Execution</li>
+          <li>Auto-Compounding Enabled</li>
+          <li>Multi-Chain Route Splits</li>
+        </ul>
+        <button class="btn-select-plan">Select &amp; Simulate</button>
+      </div>
+
+      <!-- Premium Card -->
+      <div class="plan-card-3d tier-premium reveal" onclick="selectPlan(7500)">
+        <div class="card-vector-wrap">
+          <svg width="60" height="60" viewBox="0 0 64 64" fill="none">
+            <path d="M32 8L50 22L32 56L14 22L32 8Z" stroke="#ff007f" stroke-width="2.5" fill="rgba(255,0,127,0.05)" stroke-linejoin="round"/>
+            <path d="M14 22H50" stroke="#ff007f" stroke-width="1.5"/>
+            <path d="M32 8V56" stroke="#ff00ff" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <path d="M23 22L32 56L41 22" stroke="#ff007f" stroke-width="1.5"/>
+            <path d="M23 22L32 8L41 22" stroke="#ff00ff" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="plan-name">Premium Plan</div>
+        <div class="plan-yield">1.8% <span>/ Daily</span></div>
+        <div class="plan-limits">Limits: $5,000 - $9,999 USDT</div>
+        <ul class="plan-features">
+          <li>Ultra-Low Latency Channels</li>
+          <li>Flash-Loan API Integrations</li>
+          <li>Personal Node Coordinator</li>
+          <li>Priority Liquidity Access</li>
+        </ul>
+        <button class="btn-select-plan">Select &amp; Simulate</button>
+      </div>
+
+      <!-- Institutional Card -->
+      <div class="plan-card-3d tier-institutional reveal" onclick="selectPlan(25000)">
+        <div class="card-vector-wrap">
+          <svg width="60" height="60" viewBox="0 0 64 64" fill="none">
+            <rect x="16" y="16" width="32" height="32" rx="6" stroke="#00f5a0" stroke-width="2.5" fill="rgba(0,245,160,0.05)"/>
+            <circle cx="32" cy="32" r="8" stroke="#00ffcc" stroke-width="2"/>
+            <path d="M32 24V28M32 36V40M24 32H28M36 32H40" stroke="#00ffcc" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M10 14L16 16M54 14L48 16M10 50L16 48M54 50L48 48" stroke="#00f5a0" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="plan-name">Institutional Plan</div>
+        <div class="plan-yield">2.2% <span>/ Daily</span></div>
+        <div class="plan-limits">Limits: $10,000+ USDT</div>
+        <ul class="plan-features">
+          <li>Dedicated Liquidity Pools</li>
+          <li>Zero-Slippage Execution</li>
+          <li>100% Principal Protection</li>
+          <li>Custom Developer API Access</li>
+        </ul>
+        <button class="btn-select-plan">Select &amp; Simulate</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROFIT STRUCTURE SECTION ═══ -->
+<section class="profit-section" id="profit">
+  <div class="max-w">
+    <div class="section-label">PROFIT MODEL</div>
+    <div class="section-title reveal">How <span class="grad">Profits Are Distributed</span></div>
+    <div class="section-sub reveal">Radical transparency — see exactly where every dollar goes. Investors always receive the overwhelming majority of every arbitrage gain.</div>
+    <div class="profit-grid">
+      <div class="profit-left reveal">
+        <h2>Fair &amp; Transparent<br>Profit Sharing</h2>
+        <p>ArbiPro generates returns through cross-exchange arbitrage, P2P trading, and triangular arbitrage strategies. Our AI optimizes each trade for maximum net yield after all costs. Here's exactly how every profit dollar is split.</p>
+        <div class="stat-row">
+          <div class="stat-labels"><span class="stat-name">Investors</span><span class="stat-pct" style="color:var(--cyan)">80%</span></div>
+          <div class="stat-bar"><div class="stat-fill" id="fill1" style="width:0%;background:linear-gradient(90deg,var(--blue),var(--cyan))"></div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-labels"><span class="stat-name">Platform Operations</span><span class="stat-pct" style="color:var(--muted2)">20%</span></div>
+          <div class="stat-bar"><div class="stat-fill" id="fill2" style="width:0%;background:linear-gradient(90deg,rgba(90,138,170,0.6),rgba(90,138,170,0.4))"></div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-labels"><span class="stat-name">Insurance Reserve</span><span class="stat-pct" style="color:var(--green)">5%</span></div>
+          <div class="stat-bar"><div class="stat-fill" id="fill3" style="width:0%;background:linear-gradient(90deg,var(--green),var(--cyan2))"></div></div>
+        </div>
+        <p style="margin-top:18px;font-size:0.82rem;color:var(--muted)">* Insurance fund is funded from within the platform's 20% share — not an additional deduction from investor profits.</p>
+      </div>
+      <div class="reveal" style="display:flex;align-items:center;justify-content:center;flex-direction:column;">
+        <div class="donut-wrap">
+          <svg viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="dGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#1a6ef5"/>
+                <stop offset="100%" style="stop-color:#00d4ff"/>
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(0,180,255,0.08)" stroke-width="16"/>
+            <circle cx="50" cy="50" r="40" fill="none" stroke="url(#dGrad)" stroke-width="16"
+              stroke-dasharray="201 251" stroke-dashoffset="63" stroke-linecap="round"/>
+            <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(90,138,170,0.4)" stroke-width="16"
+              stroke-dasharray="50 251" stroke-dashoffset="-138" stroke-linecap="round"/>
+          </svg>
+          <div class="donut-center">
+            <div class="donut-big">80%</div>
+            <div class="donut-sm">Investors</div>
+          </div>
+        </div>
+        <div class="donut-legend">
+          <div class="dl-item"><div class="dl-dot" style="background:var(--cyan)"></div>Investors 80%</div>
+          <div class="dl-item"><div class="dl-dot" style="background:rgba(90,138,170,0.5)"></div>Platform 20%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-cta reveal">
+    <h3>Ready to Maximize Your Crypto Spreads?</h3>
+    <p>Join over 24,000 active investors generating institutional-grade yields on auto-pilot.</p>
+    <div class="footer-cta-btns">
+      <button class="btn-primary" onclick="alert('Get Started')">Get Started →</button>
+      <button class="btn-outline" onclick="window.location.href='invest.html'">Calculate Earnings</button>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo-link"><div class="logo">ArbiPro</div></a>
+      <p>Next-generation machine learning arbitrage system executing thousands of automated low-risk trades every second.</p>
+      <div class="soc-icons">
+        <a class="soc-icon" href="#">𝕏</a>
+        <a class="soc-icon" href="#">Telegram</a>
+        <a class="soc-icon" href="#">Discord</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <a href="index.html">Live Engine</a>
+      <a href="invest.html">Invest Plans</a>
+      <a href="partners.html">Partnership</a>
+      <a href="transactions.html">Live Ledger</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About Company</a>
+      <a href="about.html#why">Why Us</a>
+      <a href="documents.html">Documents</a>
+      <a href="contact.html">Contacts</a>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <a href="learn.html">System Guide</a>
+      <a href="learn.html#about">How it works</a>
+      <a href="learn.html#faq">FAQ Panel</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 ArbiPro. All rights reserved. Premium Crypto Arbitrage Systems.</div>
+    <div style="display:flex;gap:20px;"><a href="#" style="color:inherit;text-decoration:none;">Privacy Policy</a><a href="#" style="color:inherit;text-decoration:none;">Terms of Service</a></div>
+  </div>
+</footer>
+
+<script>
+/* ─── 1. DYNAMIC NEON CONSTELLATION NODE NETWORK BACKDROP ─── */
+const canvas = document.getElementById('bg-canvas-3d');
+const ctx = canvas.getContext('2d');
+
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+});
+
+const particles = [];
+const particleCount = window.innerWidth < 768 ? 45 : 100;
+const connectionDist = 125; // max distance to draw line
+const mouseRadius = 180;    // radius of mouse gravity
+
+for (let i = 0; i < particleCount; i++) {
+  particles.push({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    vx: (Math.random() - 0.5) * 0.45,
+    vy: (Math.random() - 0.5) * 0.45,
+    size: Math.random() * 2 + 1.2,
+    color: Math.random() > 0.5 ? 'rgba(0, 212, 255,' : 'rgba(0, 255, 204,',
+    alpha: Math.random() * 0.5 + 0.4
+  });
+}
+
+let mX = 0, mY = 0;
+let mActive = false;
+let targetScrollY = window.scrollY;
+let currentScrollY = window.scrollY;
+
+window.addEventListener('mousemove', (e) => {
+  mX = e.clientX;
+  mY = e.clientY;
+  mActive = true;
+});
+
+window.addEventListener('mouseleave', () => {
+  mActive = false;
+});
+
+window.addEventListener('scroll', () => {
+  targetScrollY = window.scrollY;
+});
+
+function animateCanvas() {
+  ctx.clearRect(0, 0, width, height);
+  
+  // Smooth scroll interpolation
+  currentScrollY += (targetScrollY - currentScrollY) * 0.08;
+  const deltaScroll = targetScrollY - currentScrollY;
+  
+  for (let i = 0; i < particleCount; i++) {
+    const p = particles[i];
+    
+    // Smooth scroll physics impact
+    p.y += p.vy - deltaScroll * 0.02;
+    p.x += p.vx;
+    
+    // Wrap around boundaries
+    if (p.x < 0) p.x = width;
+    if (p.x > width) p.x = 0;
+    if (p.y < 0) p.y = height;
+    if (p.y > height) p.y = 0;
+    
+    // Mouse Gravitational Attraction
+    if (mActive) {
+      const dx = mX - p.x;
+      const dy = (mY + window.scrollY) - (p.y + currentScrollY);
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      
+      if (dist < mouseRadius) {
+        const force = (mouseRadius - dist) / mouseRadius;
+        p.x += (dx / dist) * force * 0.65;
+        const newY = p.y + ((dy - window.scrollY) / dist) * force * 0.65;
+        if (newY >= 0 && newY <= height) {
+          p.y = newY;
+        }
+      }
+    }
+    
+    // Draw Node
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = p.color + p.alpha + ')';
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = 'rgba(0, 212, 255, 0.4)';
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    
+    // Connections
+    for (let j = i + 1; j < particleCount; j++) {
+      const p2 = particles[j];
+      const dx = p.x - p2.x;
+      const dy = p.y - p2.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      
+      if (dist < connectionDist) {
+        const alpha = (1 - dist / connectionDist) * 0.16;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.strokeStyle = `rgba(0, 212, 255, ${alpha})`;
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
+      }
+    }
+  }
+  
+  requestAnimationFrame(animateCanvas);
+}
+animateCanvas();
+
+/* ─── 2. PREMIUM MOUSE 3D TILT ENGINE ─── */
+const tiltTargets = document.querySelectorAll('.calculator-wrap, .calc-res-card');
+
+tiltTargets.forEach(card => {
+  card.classList.add('tilt-card');
+  
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    
+    const rotateY = ((x - centerX) / centerX) * 4;
+    const rotateX = -((y - centerY) / centerY) * 4;
+    
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+    
+    const pctX = (x / rect.width) * 100;
+    const pctY = (y / rect.height) * 100;
+    card.style.backgroundImage = `radial-gradient(circle at ${pctX}% ${pctY}%, rgba(0,212,255,0.06) 0%, transparent 60%), linear-gradient(135deg, rgba(8,22,45,0.72) 0%, rgba(5,15,30,0.85) 100%)`;
+  });
+  
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+    card.style.backgroundImage = '';
+  });
+});
+
+/* ─── 3. DYNAMIC SCROLL REVEAL (INTERSECTION OBSERVER) ─── */
+const revealOpts = {
+  root: null,
+  threshold: 0.1,
+  rootMargin: '0px 0px -40px 0px'
+};
+
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      
+      const fills = entry.target.querySelectorAll('.stat-fill');
+      if (fills.length > 0) {
+        document.getElementById('fill1').style.width = '80%';
+        document.getElementById('fill2').style.width = '20%';
+        document.getElementById('fill3').style.width = '5%';
+      }
+    }
+  });
+}, revealOpts);
+
+document.querySelectorAll('.reveal').forEach(item => {
+  revealObserver.observe(item);
+});
+
+/* ─── 4. ANTIGRAVITY CURSOR PARTICLES FOR PAGE HEADER ─── */
+const cursorCanvas = document.getElementById('cursor-canvas');
+const cursorCtx = cursorCanvas.getContext('2d');
+const heroSection = document.getElementById('home');
+
+let cWidth = cursorCanvas.width = heroSection.clientWidth;
+let cHeight = cursorCanvas.height = heroSection.clientHeight;
+
+window.addEventListener('resize', () => {
+  cWidth = cursorCanvas.width = heroSection.clientWidth;
+  cHeight = cursorCanvas.height = heroSection.clientHeight;
+});
+
+const cursorParticles = [];
+
+heroSection.addEventListener('mousemove', (e) => {
+  const rect = heroSection.getBoundingClientRect();
+  const mouseX = e.clientX - rect.left;
+  const mouseY = e.clientY - rect.top;
+  for (let i = 0; i < 2; i++) {
+    cursorParticles.push({
+      x: mouseX,
+      y: mouseY,
+      vx: (Math.random() - 0.5) * 1.6,
+      vy: -Math.random() * 1.2 - 0.6,
+      size: Math.random() * 4 + 2,
+      color: Math.random() > 0.5 ? 'rgba(0, 212, 255,' : 'rgba(0, 255, 204,',
+      alpha: 1
+    });
+  }
+});
+
+heroSection.addEventListener('click', (e) => {
+  const rect = heroSection.getBoundingClientRect();
+  const mouseX = e.clientX - rect.left;
+  const mouseY = e.clientY - rect.top;
+  for (let i = 0; i < 15; i++) {
+    cursorParticles.push({
+      x: mouseX,
+      y: mouseY,
+      vx: (Math.random() - 0.5) * 4.5,
+      vy: -Math.random() * 3.5 - 1.2,
+      size: Math.random() * 5 + 3,
+      color: Math.random() > 0.5 ? 'rgba(0, 212, 255,' : 'rgba(0, 255, 204,',
+      alpha: 1
+    });
+  }
+});
+
+function animateCursor() {
+  cursorCtx.clearRect(0, 0, cWidth, cHeight);
+  
+  for (let i = cursorParticles.length - 1; i >= 0; i--) {
+    const p = cursorParticles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy -= 0.04;
+    p.alpha -= 0.022;
+    
+    if (p.alpha <= 0) {
+      cursorParticles.splice(i, 1);
+      continue;
+    }
+    
+    cursorCtx.beginPath();
+    cursorCtx.arc(p.x, p.y, p.size * p.alpha, 0, Math.PI * 2);
+    cursorCtx.fillStyle = p.color + p.alpha + ')';
+    cursorCtx.shadowBlur = 10;
+    cursorCtx.shadowColor = 'rgba(0, 212, 255, 0.4)';
+    cursorCtx.fill();
+    cursorCtx.shadowBlur = 0;
+  }
+  
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+/* ─── 5. INTERACTIVE QUANTITATIVE YIELD CALCULATOR ─── */
+function syncSlider(val) {
+  const num = parseFloat(val) || 0;
+  document.getElementById('calcSlider').value = Math.min(Math.max(num, 100), 100000);
+  calculateYields();
+}
+
+function syncInput(val) {
+  document.getElementById('calcAmount').value = val;
+  calculateYields();
+}
+
+function updateDays(val) {
+  document.getElementById('daysDisplay').innerText = val + " Days";
+  calculateYields();
+}
+
+function calculateYields() {
+  const amount = parseFloat(document.getElementById('calcAmount').value) || 0;
+  const days = parseFloat(document.getElementById('daysSlider').value) || 0;
+  
+  // Rate structures based on deposit size
+  let dailyRate = 0.011; // Tier 1: $100 - $999 (1.1% daily)
+  if (amount >= 10000) {
+    dailyRate = 0.022; // Tier 4: $10,000+ (2.2% daily)
+  } else if (amount >= 5000) {
+    dailyRate = 0.018; // Tier 3: $5,000 - $9,999 (1.8% daily)
+  } else if (amount >= 1000) {
+    dailyRate = 0.014; // Tier 2: $1,000 - $4,999 (1.4% daily)
+  }
+  
+  const dailyProfit = amount * dailyRate;
+  const totalReturn = amount + (dailyProfit * days);
+  
+  document.getElementById('dailyProfit').innerText = '$' + dailyProfit.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  document.getElementById('totalProfit').innerText = '$' + totalReturn.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+  // Dynamic 3D Columns Update
+  const colStarter = document.getElementById('col-starter');
+  const colAdvanced = document.getElementById('col-advanced');
+  const colPremium = document.getElementById('col-premium');
+  const colInstitutional = document.getElementById('col-institutional');
+  
+  if (colStarter && colAdvanced && colPremium && colInstitutional) {
+    // Reset active status
+    colStarter.classList.remove('active');
+    colAdvanced.classList.remove('active');
+    colPremium.classList.remove('active');
+    colInstitutional.classList.remove('active');
+    
+    // Set base proportional heights
+    colStarter.style.height = '50px';
+    colAdvanced.style.height = '80px';
+    colPremium.style.height = '110px';
+    colInstitutional.style.height = '140px';
+    
+    // Activate and scale active tier
+    if (amount >= 10000) {
+      colInstitutional.classList.add('active');
+      colInstitutional.style.height = '175px';
+    } else if (amount >= 5000) {
+      colPremium.classList.add('active');
+      colPremium.style.height = '140px';
+    } else if (amount >= 1000) {
+      colAdvanced.classList.add('active');
+      colAdvanced.style.height = '105px';
+    } else {
+      colStarter.classList.add('active');
+      colStarter.style.height = '75px';
+    }
+  }
+}
+
+/* ─── 6. PURE CSS 3D YIELD VISUALIZER INTERACTIVE TILT ENGINE ─── */
+const visCard = document.querySelector('.visualizer-3d-card');
+const visViewport = document.querySelector('.visualizer-viewport');
+
+if (visCard && visViewport) {
+  visViewport.addEventListener('mousemove', (e) => {
+    const rect = visViewport.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    
+    const rotateY = ((x - centerX) / centerX) * 40;
+    const rotateX = -((y - centerY) / centerY) * 40;
+    
+    visCard.style.transform = `perspective(1000px) rotateX(${25 + rotateX}deg) rotateY(${-25 + rotateY}deg)`;
+  });
+  
+  visViewport.addEventListener('mouseleave', () => {
+    visCard.style.transform = 'perspective(1000px) rotateX(25deg) rotateY(-25deg)';
+  });
+}
+
+/* ─── 7. PURE CSS 3D PLAN CARD MOUSE TILT ENGINE ─── */
+const planCards = document.querySelectorAll('.plan-card-3d');
+planCards.forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    // Set variables for radial gradient coordinate matching
+    card.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
+    card.style.setProperty('--my', `${(y / rect.height) * 100}%`);
+    
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    
+    // Smooth 3D tilt values
+    const rotateY = ((x - centerX) / centerX) * 12;
+    const rotateX = -((y - centerY) / centerY) * 12;
+    
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px) scale(1.02)`;
+  });
+  
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.setProperty('--mx', '50%');
+    card.style.setProperty('--my', '50%');
+  });
+});
+
+/* ─── 8. DYNAMIC TIER SELECT & SIMULATE CONNECTOR ─── */
+function selectPlan(minDeposit) {
+  const amountInput = document.getElementById('calcAmount');
+  const sliderInput = document.getElementById('calcSlider');
+  
+  if (amountInput && sliderInput) {
+    amountInput.value = minDeposit;
+    sliderInput.value = minDeposit;
+    calculateYields();
+    
+    // Scroll smoothly to calculator section
+    const calcSection = document.querySelector('.calculator-section');
+    if (calcSection) {
+      calcSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+}
+
+// Run calculator on initial load
+calculateYields();
+</script>
+
+</body>
+</html>

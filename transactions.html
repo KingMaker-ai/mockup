@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Transactions Ledger — ArbiPro</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Interactive 3D Background Canvas -->
+<canvas id="bg-canvas-3d"></canvas>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="logo-link"><div class="logo">ArbiPro</div></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    
+    <!-- Dropdown: About us -->
+    <div class="dropdown">
+      <div class="dropdown-trigger">About us</div>
+      <div class="dropdown-menu">
+        <a href="about.html" class="dropdown-item">About company</a>
+        <a href="about.html#why" class="dropdown-item">Why us</a>
+        <a href="transactions.html" class="dropdown-item">Arbitration transactions</a>
+        <a href="documents.html" class="dropdown-item">Documents</a>
+      </div>
+    </div>
+    
+    <a href="invest.html">Invest</a>
+    <a href="partners.html">For partners</a>
+    
+    <!-- Dropdown: Learn -->
+    <div class="dropdown">
+      <div class="dropdown-trigger">Learn</div>
+      <div class="dropdown-menu">
+        <a href="learn.html" class="dropdown-item">Guide</a>
+        <a href="learn.html#about" class="dropdown-item">About arbitration</a>
+        <a href="learn.html#faq" class="dropdown-item">FAQ</a>
+      </div>
+    </div>
+    
+    <a href="contact.html">Contacts</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-outline" onclick="alert('Sign In')">Sign In</button>
+    <button class="btn-primary" onclick="alert('Get Started')">Get Started →</button>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-header" id="home" style="position:relative; overflow:hidden;">
+  <!-- Antigravity Cursor Canvas -->
+  <canvas id="cursor-canvas"></canvas>
+  
+  <div class="max-w" style="position:relative; z-index:2;">
+    <div class="section-label">LIVE ENGINE</div>
+    <h1 class="section-title reveal">Arbitrage <span class="grad">Transactions Live</span></h1>
+    <p class="section-sub reveal">Watch our AI execute real arbitrage opportunities in real time — every row is a live trade being processed right now on the platform.</p>
+  </div>
+</section>
+
+<!-- ═══ ARB TABLE SECTION ═══ -->
+<section class="arb-section" id="transactions" style="background:var(--deep); padding:90px 48px;">
+  <div class="max-w">
+    <div class="tab-btns reveal" style="justify-content: center;">
+      <button class="tab-btn active" onclick="switchTab(this,'exchange')">Inter-Exchange Arbitrage</button>
+      <button class="tab-btn" onclick="switchTab(this,'p2p')">P2P Arbitrage</button>
+      <button class="tab-btn" onclick="switchTab(this,'triangular')">Triangular Arbitrage</button>
+    </div>
+    
+    <div class="arb-table-wrap reveal" style="background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px; backdrop-filter: blur(25px);">
+      <table class="arb-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Coin</th>
+            <th>Buy Venue</th>
+            <th>Sell Venue</th>
+            <th>Buy Price</th>
+            <th>Sell Price</th>
+            <th>Spread Profit</th>
+            <th>Status</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="arbBody">
+          <!-- Dynamically populated -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-cta reveal">
+    <h3>Ready to Maximize Your Crypto Spreads?</h3>
+    <p>Join over 24,000 active investors generating institutional-grade yields on auto-pilot.</p>
+    <div class="footer-cta-btns">
+      <button class="btn-primary" onclick="alert('Get Started')">Get Started →</button>
+      <button class="btn-outline" onclick="window.location.href='invest.html'">Calculate Earnings</button>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo-link"><div class="logo">ArbiPro</div></a>
+      <p>Next-generation machine learning arbitrage system executing thousands of automated low-risk trades every second.</p>
+      <div class="soc-icons">
+        <a class="soc-icon" href="#">𝕏</a>
+        <a class="soc-icon" href="#">Telegram</a>
+        <a class="soc-icon" href="#">Discord</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <a href="index.html">Live Engine</a>
+      <a href="invest.html">Invest Plans</a>
+      <a href="partners.html">Partnership</a>
+      <a href="transactions.html">Live Ledger</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About Company</a>
+      <a href="about.html#why">Why Us</a>
+      <a href="documents.html">Documents</a>
+      <a href="contact.html">Contacts</a>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <a href="learn.html">System Guide</a>
+      <a href="learn.html#about">How it works</a>
+      <a href="learn.html#faq">FAQ Panel</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 ArbiPro. All rights reserved. Premium Crypto Arbitrage Systems.</div>
+    <div style="display:flex;gap:20px;"><a href="#" style="color:inherit;text-decoration:none;">Privacy Policy</a><a href="#" style="color:inherit;text-decoration:none;">Terms of Service</a></div>
+  </div>
+</footer>
+
+<script>
+/* ─── 1. CIRCULAR LIQUID MORPH BACKDROP GLASS SHAPE & PHYSICS ─── */
+const canvas = document.getElementById('bg-canvas-3d');
+const ctx = canvas.getContext('2d');
+
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+});
+
+const points = [];
+const numPoints = window.innerWidth < 768 ? 160 : 380;
+
+for (let i = 0; i < numPoints; i++) {
+  const x = (Math.random() - 0.5) * 1600;
+  const y = (Math.random() - 0.5) * 1200;
+  const z = (Math.random() - 0.5) * 60;
+  
+  points.push({
+    t: Math.random() * 100,
+    speed: 0.008 + Math.random() / 180,
+    mx: x,
+    my: y,
+    mz: z,
+    cx: x,
+    cy: y,
+    cz: z,
+    randomRadiusOffset: (Math.random() - 0.5) * 2.8
+  });
+}
+
+let mouseX = 0, mouseY = 0;
+let targetMouseX = 0, targetMouseY = 0;
+let scrollY = 0;
+let targetScrollY = 0;
+let lastMouseMoveTime = Date.now();
+
+window.addEventListener('mousemove', (e) => {
+  targetMouseX = e.clientX - width / 2;
+  targetMouseY = e.clientY - height / 2;
+  lastMouseMoveTime = Date.now();
+});
+
+window.addEventListener('scroll', () => {
+  targetScrollY = window.scrollY;
+});
+
+const FOCAL_LENGTH = 420;
+
+function animateCanvas() {
+  ctx.clearRect(0, 0, width, height);
+  
+  const elapsed = Date.now() / 1000;
+  scrollY += (targetScrollY - scrollY) * 0.08;
+  
+  if (Date.now() - lastMouseMoveTime > 2500) {
+    targetMouseX = Math.sin(elapsed * 0.5) * (width * 0.2);
+    targetMouseY = Math.cos(elapsed * 0.5 * 2) * (height * 0.12);
+  }
+  
+  mouseX += (targetMouseX - mouseX) * 0.05;
+  mouseY += (targetMouseY - mouseY) * 0.05;
+  
+  const globalRotation = elapsed * 0.12;
+  const fluidTime = elapsed * 1.6;
+  
+  for (let i = 0; i < numPoints; i++) {
+    const p = points[i];
+    p.t += p.speed;
+    
+    const projectionFactor = 1 - p.cz / 200;
+    const projectedTargetX = mouseX * projectionFactor;
+    const projectedTargetY = mouseY * projectionFactor;
+    
+    const dx = p.mx - projectedTargetX;
+    const dy = p.my - projectedTargetY;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    
+    let targetX = p.mx;
+    let targetY = p.my;
+    let targetZ = p.mz * 1.2;
+    
+    if (dist < 240) {
+      const angle = Math.atan2(dy, dx) + globalRotation;
+      const morphWobble = Math.sin(angle * 4 + fluidTime) * 16 + 
+                          Math.cos(angle * 2.5 - fluidTime * 1.35) * 11 + 
+                          Math.sin(angle * 7.5 + fluidTime * 0.75) * 4.5;
+      
+      const deviation = p.randomRadiusOffset * (50 / (10 + 0.1));
+      const currentRingRadius = 138 + morphWobble + deviation;
+      
+      targetX = projectedTargetX + currentRingRadius * Math.cos(angle);
+      targetY = projectedTargetY + currentRingRadius * Math.sin(angle);
+      targetZ = p.mz * 1.2 + Math.sin(p.t) * (15 * 1.2);
+    }
+    
+    p.cx += (targetX - p.cx) * 0.06;
+    p.cy += (targetY - p.cy) * 0.06;
+    p.cz += (targetZ - p.cz) * 0.06;
+    
+    const rx = p.cx;
+    const ry = p.cy;
+    const rz = p.cz + 350 + (scrollY * 0.2);
+    
+    const screenX = rx * (FOCAL_LENGTH / rz) + width / 2;
+    const screenY = ry * (FOCAL_LENGTH / rz) + height / 2;
+    
+    if (screenX >= -100 && screenX <= width + 100 && screenY >= -100 && screenY <= height + 100) {
+      const projMouseX = projectedTargetX + width / 2;
+      const projMouseY = projectedTargetY + height / 2;
+      const angleToMouse = Math.atan2(screenY - projMouseY, screenX - projMouseX);
+      
+      const currentDistToMouse = Math.sqrt(Math.pow(p.cx - projectedTargetX, 2) + Math.pow(p.cy - projectedTargetY, 2));
+      const distFromRing = Math.abs(currentDistToMouse - 138);
+      let scaleFactor = 1 - distFromRing / 35;
+      scaleFactor = Math.max(0, Math.min(1, scaleFactor));
+      
+      const pulse = (0.75 + Math.sin(p.t * 3.2) * 0.25 * 0.8) * 2.2;
+      const size = (scaleFactor * 2.5 + 0.6) * pulse * (350 / rz);
+      const capsuleLen = size * 2.4;
+      
+      ctx.beginPath();
+      const cos = Math.cos(angleToMouse);
+      const sin = Math.sin(angleToMouse);
+      
+      ctx.moveTo(screenX - cos * capsuleLen, screenY - sin * capsuleLen);
+      ctx.lineTo(screenX + cos * capsuleLen, screenY + sin * capsuleLen);
+      
+      const alpha = (1 - rz / 1800) * 0.82;
+      
+      if (scaleFactor > 0.05) {
+        ctx.strokeStyle = `rgba(255, 159, 252, ${alpha * (0.4 + scaleFactor * 0.6)})`;
+        ctx.lineWidth = size * 1.1;
+      } else {
+        ctx.strokeStyle = `rgba(0, 212, 255, ${alpha * 0.42})`;
+        ctx.lineWidth = size * 0.55;
+      }
+      ctx.stroke();
+    }
+  }
+  
+  requestAnimationFrame(animateCanvas);
+}
+animateCanvas();
+
+/* ─── 2. PREMIUM MOUSE 3D TILT ENGINE ─── */
+const tiltTargets = document.querySelectorAll('.arb-table-wrap');
+
+tiltTargets.forEach(card => {
+  card.classList.add('tilt-card');
+  
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    
+    const rotateY = ((x - centerX) / centerX) * 2;
+    const rotateX = -((y - centerY) / centerY) * 2;
+    
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.005, 1.005, 1.005)`;
+    
+    const pctX = (x / rect.width) * 100;
+    const pctY = (y / rect.height) * 100;
+    card.style.backgroundImage = `radial-gradient(circle at ${pctX}% ${pctY}%, rgba(0,212,255,0.04) 0%, transparent 60%), linear-gradient(135deg, rgba(8,22,45,0.72) 0%, rgba(5,15,30,0.85) 100%)`;
+  });
+  
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+    card.style.backgroundImage = '';
+  });
+});
+
+/* ─── 3. DYNAMIC SCROLL REVEAL (INTERSECTION OBSERVER) ─── */
+const revealOpts = {
+  root: null,
+  threshold: 0.1,
+  rootMargin: '0px 0px -40px 0px'
+};
+
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, revealOpts);
+
+document.querySelectorAll('.reveal').forEach(item => {
+  revealObserver.observe(item);
+});
+
+/* ─── 4. ANTIGRAVITY CURSOR PARTICLES FOR PAGE HEADER ─── */
+const cursorCanvas = document.getElementById('cursor-canvas');
+const cursorCtx = cursorCanvas.getContext('2d');
+const heroSection = document.getElementById('home');
+
+let cWidth = cursorCanvas.width = heroSection.clientWidth;
+let cHeight = cursorCanvas.height = heroSection.clientHeight;
+
+window.addEventListener('resize', () => {
+  cWidth = cursorCanvas.width = heroSection.clientWidth;
+  cHeight = cursorCanvas.height = heroSection.clientHeight;
+});
+
+const cursorParticles = [];
+
+heroSection.addEventListener('mousemove', (e) => {
+  const rect = heroSection.getBoundingClientRect();
+  const mouseX = e.clientX - rect.left;
+  const mouseY = e.clientY - rect.top;
+  for (let i = 0; i < 2; i++) {
+    cursorParticles.push({
+      x: mouseX,
+      y: mouseY,
+      vx: (Math.random() - 0.5) * 1.6,
+      vy: -Math.random() * 1.2 - 0.6,
+      size: Math.random() * 4 + 2,
+      color: Math.random() > 0.5 ? 'rgba(0, 212, 255,' : 'rgba(0, 255, 204,',
+      alpha: 1
+    });
+  }
+});
+
+heroSection.addEventListener('click', (e) => {
+  const rect = heroSection.getBoundingClientRect();
+  const mouseX = e.clientX - rect.left;
+  const mouseY = e.clientY - rect.top;
+  for (let i = 0; i < 15; i++) {
+    cursorParticles.push({
+      x: mouseX,
+      y: mouseY,
+      vx: (Math.random() - 0.5) * 4.5,
+      vy: -Math.random() * 3.5 - 1.2,
+      size: Math.random() * 5 + 3,
+      color: Math.random() > 0.5 ? 'rgba(0, 212, 255,' : 'rgba(0, 255, 204,',
+      alpha: 1
+    });
+  }
+});
+
+function animateCursor() {
+  cursorCtx.clearRect(0, 0, cWidth, cHeight);
+  
+  for (let i = cursorParticles.length - 1; i >= 0; i--) {
+    const p = cursorParticles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy -= 0.04;
+    p.alpha -= 0.022;
+    
+    if (p.alpha <= 0) {
+      cursorParticles.splice(i, 1);
+      continue;
+    }
+    
+    cursorCtx.beginPath();
+    cursorCtx.arc(p.x, p.y, p.size * p.alpha, 0, Math.PI * 2);
+    cursorCtx.fillStyle = p.color + p.alpha + ')';
+    cursorCtx.shadowBlur = 10;
+    cursorCtx.shadowColor = 'rgba(0, 212, 255, 0.4)';
+    cursorCtx.fill();
+    cursorCtx.shadowBlur = 0;
+  }
+  
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+/* ─── 5. DYNAMIC ARBITRAGE LEDGER SIMULATION ENGINE ─── */
+const coins = [
+  { sym: 'BTC', name: 'Bitcoin', bg: 'linear-gradient(135deg,#f7931a,#ffb347)' },
+  { sym: 'ETH', name: 'Ethereum', bg: 'linear-gradient(135deg,#627eea,#a78bfa)' },
+  { sym: 'SOL', name: 'Solana', bg: 'linear-gradient(135deg,#9945ff,#14f195)' },
+  { sym: 'BNB', name: 'BNB', bg: 'linear-gradient(135deg,#f3ba2f,#ffe066)' },
+  { sym: 'XRP', name: 'Ripple', bg: 'linear-gradient(135deg,#0085c3,#00aaff)' }
+];
+const exchanges = ['Binance', 'OKX', 'Coinbase', 'Bybit', 'Kraken', 'KuCoin', 'Gate.io'];
+
+let activeTab = 'exchange';
+let arbTxCounter = 1294; // Premium look starts with high ticket numbers
+
+function switchTab(btn, type) {
+  document.querySelectorAll('.tab-btns .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeTab = type;
+  
+  document.getElementById('arbBody').innerHTML = '';
+  for(let i=0; i<8; i++) {
+    generateArbRow(true);
+  }
+}
+
+function generateArbRow(prepend = false) {
+  const tableBody = document.getElementById('arbBody');
+  if (!tableBody) return;
+  
+  const coin = coins[Math.floor(Math.random() * coins.length)];
+  const exc1 = exchanges[Math.floor(Math.random() * exchanges.length)];
+  let exc2 = exchanges[Math.floor(Math.random() * exchanges.length)];
+  while(exc1 === exc2) exc2 = exchanges[Math.floor(Math.random() * exchanges.length)];
+  
+  let buyPrice = Math.random() * 500 + 10;
+  if (coin.sym === 'BTC') buyPrice = Math.random() * 2000 + 66500;
+  if (coin.sym === 'ETH') buyPrice = Math.random() * 100 + 3350;
+  
+  const spreadPct = (Math.random() * 2.5 + 0.8).toFixed(2);
+  const sellPrice = buyPrice * (1 + spreadPct/100);
+  const profit = (buyPrice * (spreadPct/100) * (Math.random() * 5 + 1)).toFixed(2);
+  
+  const buyPrStr = '$' + buyPrice.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const sellPrStr = '$' + sellPrice.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  
+  const tr = document.createElement('tr');
+  tr.style.opacity = 0;
+  tr.style.transform = 'translateY(-10px)';
+  tr.style.transition = 'all 0.5s ease';
+  
+  let buyCell = `<span class="exc-from">${exc1}</span>`;
+  let sellCell = `<span class="exc-to">${exc2}</span>`;
+  
+  if (activeTab === 'p2p') {
+    buyCell = `<span class="exc-from">P2P Bidder</span>`;
+    sellCell = `<span class="exc-to">P2P Sweep</span>`;
+  } else if (activeTab === 'triangular') {
+    buyCell = `<span class="exc-from">${coin.sym}/USDT</span>`;
+    sellCell = `<span class="exc-to">${coin.sym}/BTC</span>`;
+  }
+  
+  tr.innerHTML = `
+    <td>#${arbTxCounter++}</td>
+    <td>
+      <div class="coin-cell">
+        <div class="mini-coin" style="background:${coin.bg}">${coin.sym}</div>
+        <strong>${coin.sym}</strong>
+      </div>
+    </td>
+    <td>${buyCell}</td>
+    <td>${sellCell}</td>
+    <td>${buyPrStr}</td>
+    <td>${sellPrStr}</td>
+    <td><span class="profit-badge up" style="background:rgba(0,245,160,0.1); border:1px solid rgba(0,245,160,0.2); padding:4px 8px; border-radius:12px; color:var(--green); font-size:0.75rem; font-weight:700;">+${spreadPct}% (+$${profit})</span></td>
+    <td><span class="status-dot active" style="display:inline-block; width:6px; height:6px; background:var(--green); border-radius:50%; margin-right:4px;"></span> <span style="font-size:0.75rem; color:var(--green); font-weight:700;">FILLED</span></td>
+    <td>Just now</td>
+  `;
+  
+  if (prepend) {
+    tableBody.insertBefore(tr, tableBody.firstChild);
+  } else {
+    tableBody.appendChild(tr);
+  }
+  
+  setTimeout(() => {
+    tr.style.opacity = 1;
+    tr.style.transform = 'translateY(0)';
+  }, 50);
+  
+  const rows = tableBody.querySelectorAll('tr');
+  if (rows.length > 10) {
+    rows[rows.length - 1].remove();
+  }
+}
+
+// Initial populate
+for(let i=0; i<8; i++) {
+  generateArbRow(false);
+}
+
+// Live flow
+setInterval(() => {
+  generateArbRow(true);
+}, 3000);
+</script>
+
+</body>
+</html>

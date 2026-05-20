@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArbiPro — AI-Powered Crypto Arbitrage Engine</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Interactive 3D Background Canvas -->
+<canvas id="bg-canvas-3d"></canvas>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="logo-link"><div class="logo">ArbiPro</div></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    
+    <!-- Dropdown: About us -->
+    <div class="dropdown">
+      <div class="dropdown-trigger">About us</div>
+      <div class="dropdown-menu">
+        <a href="about.html" class="dropdown-item">About company</a>
+        <a href="about.html#why" class="dropdown-item">Why us</a>
+        <a href="transactions.html" class="dropdown-item">Arbitration transactions</a>
+        <a href="documents.html" class="dropdown-item">Documents</a>
+      </div>
+    </div>
+    
+    <a href="invest.html">Invest</a>
+    <a href="partners.html">For partners</a>
+    
+    <!-- Dropdown: Learn -->
+    <div class="dropdown">
+      <div class="dropdown-trigger">Learn</div>
+      <div class="dropdown-menu">
+        <a href="learn.html" class="dropdown-item">Guide</a>
+        <a href="learn.html#about" class="dropdown-item">About arbitration</a>
+        <a href="learn.html#faq" class="dropdown-item">FAQ</a>
+      </div>
+    </div>
+    
+    <a href="contact.html">Contacts</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-outline" onclick="alert('Sign In')">Sign In</button>
+    <button class="btn-primary" onclick="alert('Get Started')">Get Started →</button>
+  </div>
+</nav>
+
+<!-- HERO SECTION — FULL DASHBOARD LAYOUT -->
+<section class="hero" id="home">
+  <!-- Antigravity Cursor Canvas -->
+  <canvas id="cursor-canvas"></canvas>
+
+  <div class="hero-inner">
+    <!-- LEFT TEXT -->
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="live-dot-anim"></span>
+        YOUR DESK, FULLY CONNECTED
+      </div>
+      <h1>
+        Stay Ahead With<br>
+        <span class="grad">Smart Bidding</span><br>
+        &amp; AI Trading
+      </h1>
+      <p class="hero-desc">
+        Compete in live auctions, then move straight into execution with routing, depth, and risk signals built for speed — transparent rules, one workspace, zero friction between winning and trading.
+      </p>
+      <div class="hero-features">
+        <div class="hero-feat">
+          <div class="feat-check"><svg viewBox="0 0 10 8"><polyline points="1,4 4,7 9,1"/></svg></div>
+          Live bidding rounds with transparent settlement windows
+        </div>
+        <div class="hero-feat">
+          <div class="feat-check"><svg viewBox="0 0 10 8"><polyline points="1,4 4,7 9,1"/></svg></div>
+          One vault for collateral, payouts, and post-win trading
+        </div>
+        <div class="hero-feat">
+          <div class="feat-check"><svg viewBox="0 0 10 8"><polyline points="1,4 4,7 9,1"/></svg></div>
+          Depth, spreads, and venue mix surfaced before you size up
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="about.html" class="btn-hero">Get Started →</a>
+        <a href="transactions.html" class="btn-hero2">Live Ledger</a>
+      </div>
+    </div>
+
+    <!-- RIGHT: DASHBOARD -->
+    <div class="hero-right">
+      <div class="ai-badge">⚡ AI ENGINE LIVE</div>
+
+      <div class="dash-row1">
+        <!-- Desk Overview -->
+        <div class="overview-card">
+          <div class="ov-title">DESK OVERVIEW</div>
+          <div class="ov-tabs">
+            <div class="ov-tab active">TOTAL</div>
+            <div class="ov-tab">TODAY</div>
+            <div class="ov-tab">THIS WEEK</div>
+          </div>
+          <div class="gauge-wrap">
+            <svg viewBox="0 0 160 90">
+              <defs>
+                <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#1a6ef5"/>
+                  <stop offset="100%" style="stop-color:#00d4ff"/>
+                </linearGradient>
+              </defs>
+              <!-- Track -->
+              <path d="M 16 80 A 64 64 0 0 1 144 80" fill="none" stroke="rgba(0,180,255,0.1)" stroke-width="12" stroke-linecap="round"/>
+              <!-- 24% fill = about 86.4 deg of 180 -->
+              <path d="M 16 80 A 64 64 0 0 1 144 80" fill="none" stroke="url(#gaugeGrad)" stroke-width="12" stroke-linecap="round"
+                stroke-dasharray="30 172" stroke-dashoffset="0" id="gaugePath" style="transition:stroke-dasharray 2s ease;"/>
+              <!-- Bars inside gauge area -->
+              <g id="gaugeBars"></g>
+            </svg>
+            <div class="gauge-label">
+              <div class="gauge-num" id="gaugeNum">24%</div>
+              <div class="gauge-sub">FROM PRIOR SESSION</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <div class="gauge-tag">+15% This Week</div>
+          </div>
+          <div class="ov-foot">Bid-to-fill velocity vs. last week — routing confidence holding steady across peak hours.</div>
+        </div>
+
+        <!-- Mini cards -->
+        <div class="mini-cards">
+          <div class="mini-card">
+            <div class="mc-label">SPOT · USDT</div>
+            <div class="mc-val green" id="spotBal">$6,837.98</div>
+            <div class="mc-sub">Updated today</div>
+          </div>
+          <div class="mini-card">
+            <div class="mc-label">PERP · MARGIN</div>
+            <div class="mc-val cyan" id="perpBal">$4,412.12</div>
+            <div class="mc-sub">Synced</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transactions panel -->
+      <div class="tx-panel">
+        <div class="tx-header">
+          <div class="tx-title">TRANSACTIONS</div>
+          <a href="transactions.html" class="tx-view">VIEW ALL</a>
+        </div>
+        <div class="avatar-row">
+          <div class="av" style="background:linear-gradient(135deg,#1a6ef5,#00d4ff)">A</div>
+          <div class="av" style="background:linear-gradient(135deg,#9945ff,#14f195)">L</div>
+          <div class="av" style="background:linear-gradient(135deg,#f7931a,#ffb347)">N</div>
+          <div class="av" style="background:linear-gradient(135deg,#26a17b,#00e676)">M</div>
+          <div class="av" style="background:linear-gradient(135deg,#627eea,#a78bfa)">K</div>
+        </div>
+        <div class="tx-list" id="txList">
+          <div class="tx-item">
+            <div class="tx-icon" style="background:linear-gradient(135deg,#627eea,#a78bfa)">Ξ</div>
+            <div class="tx-info"><div class="tx-name">Round 12 — ETH</div><div class="tx-sub">Winning bid</div></div>
+            <div class="tx-right"><div class="tx-time">12:15 PM</div><div class="tx-val up">+0.42 ETH</div></div>
+          </div>
+          <div class="tx-item">
+            <div class="tx-icon" style="background:linear-gradient(135deg,#0085c3,#00aaff)">AX</div>
+            <div class="tx-info"><div class="tx-name">Alex Rivera</div><div class="tx-sub">Spot → Perp</div></div>
+            <div class="tx-right"><div class="tx-time">11:02 AM</div><div class="tx-val ok">Filled</div></div>
+          </div>
+          <div class="tx-item">
+            <div class="tx-icon" style="background:linear-gradient(135deg,#1a6ef5,#00d4ff)">DR</div>
+            <div class="tx-info"><div class="tx-name">Desk Route</div><div class="tx-sub">Smart venue</div></div>
+            <div class="tx-right"><div class="tx-time">9:40 AM</div><div class="tx-val ok">OK</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vault card + balances -->
+      <div class="dash-row3">
+        <div class="vault-card">
+          <div class="vault-chip"></div>
+          <div class="vault-num">8373 7483 ···· 7284</div>
+          <div class="vault-sub">Primary Vault — Bidder Pilot</div>
+          <div class="vault-foot">
+            <span class="vault-exp">Expires 09/28</span>
+            <span class="vault-cvv">CVV ···</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="balance-card">
+            <div class="bal-label">SPOT · USDT BALANCE</div>
+            <div class="bal-val" id="spotBal2">$6,837.98</div>
+            <div class="bal-sync">↑ Updated today</div>
+          </div>
+          <div class="balance-card">
+            <div class="bal-label">PERP · MARGIN AVAILABLE</div>
+            <div class="bal-val" id="perpBal2">$4,412.12</div>
+            <div class="bal-sync">⟳ Synced</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TICKER STRIP -->
+<div class="ticker-strip">
+  <div class="ticker-inner" id="tickerInner"></div>
+</div>
+
+<!-- ═══ AI ENGINE SECTION ═══ -->
+<section class="ai-section" id="ai">
+  <div class="max-w">
+    <div class="section-label">ARTIFICIAL INTELLIGENCE</div>
+    <div class="section-title reveal">Powered by <span class="grad">Neural Arbitrage AI</span></div>
+    <div class="section-sub reveal">Our proprietary machine learning engine processes 4.2 million price signals per second across 40+ exchanges, identifying micro-arbitrage opportunities invisible to human traders.</div>
+    <div class="ai-grid">
+      <div class="ai-card reveal">
+        <div class="ai-card-tag">⚡ NEURAL NETWORK</div>
+        <h3>Predictive Spread Detection</h3>
+        <p>Deep learning models trained on 3 years of cross-exchange order book data predict price convergence windows 800ms before they close — giving our bots first-mover advantage.</p>
+        <div class="ai-metric">
+          <div class="ai-metric-val">800ms</div>
+          <div class="ai-metric-label">Avg. prediction<br>lead time</div>
+        </div>
+      </div>
+      <div class="ai-card reveal">
+        <div class="ai-card-tag">🔮 REAL-TIME ML</div>
+        <h3>Dynamic Risk Calibration</h3>
+        <p>Reinforcement learning agents continuously recalibrate position sizing, slippage tolerance, and exchange routing based on live liquidity depth and volatility regimes.</p>
+        <div class="ai-metric">
+          <div class="ai-metric-val">99.7%</div>
+          <div class="ai-metric-label">Trade execution<br>accuracy rate</div>
+        </div>
+      </div>
+      <div class="ai-card reveal">
+        <div class="ai-card-tag">🧠 SMART ROUTING</div>
+        <h3>Multi-Path Execution Engine</h3>
+        <p>AI simultaneously evaluates 10,000+ routing paths per trade — factoring gas costs, withdrawal times, and counterparty risk — to guarantee maximum net profit on every execution.</p>
+        <div class="ai-metric">
+          <div class="ai-metric-val">4.2M</div>
+          <div class="ai-metric-label">Signals processed<br>per second</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═══ -->
+<section class="gallery-section" id="gallery">
+  <div class="max-w">
+    <div class="section-label">CRYPTO SHOWCASE</div>
+    <div class="section-title reveal">Live <span class="grad">Trading Gallery</span></div>
+    <div class="section-sub reveal">Explore our real-time trading environments, institutional dashboard setups, and neural network visualization interfaces.</div>
+  </div>
+
+  <!-- TOP ROW -->
+  <div class="marquee-wrapper reveal">
+    <div class="fade-left"></div>
+    <div class="fade-right"></div>
+    <div class="marquee-track move-right">
+      <!-- CARD 1 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?q=80&w=1200&auto=format&fit=crop" alt="Bitcoin Trading">
+        <div class="overlay"></div>
+        <div class="content">
+          <h3>Bitcoin Trading</h3>
+          <p>Live crypto execution charts</p>
+        </div>
+      </div>
+      <!-- CARD 2 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=1200&auto=format&fit=crop" alt="Ethereum Markets">
+        <div class="overlay"></div>
+        <div class="content">
+          <h3>Ethereum Markets</h3>
+          <p>Institutional trading desk</p>
+        </div>
+      </div>
+      <!-- CARD 3 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1642104704074-907c0698cbd9?q=80&w=1200&auto=format&fit=crop" alt="Crypto Analytics">
+        <div class="overlay"></div>
+        <div class="content">
+          <h3>Crypto Analytics</h3>
+          <p>AI-powered market insights</p>
+        </div>
+      </div>
+      <!-- CARD 4 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?q=80&w=1200&auto=format&fit=crop" alt="Trading Workspace">
+        <div class="overlay"></div>
+        <div class="content">
+          <h3>Trading Workspace</h3>
+          <p>Multi-monitor execution setup</p>
+        </div>
+      </div>
+      <!-- DUPLICATES FOR INFINITE SCROLL -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?q=80&w=1200&auto=format&fit=crop" alt="Bitcoin Trading">
+        <div class="overlay"></div>
+        <div class="content">
+          <h3>Bitcoin Trading</h3>
+          <p>Live crypto execution charts</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=1200&auto=format&fit=crop" alt="Ethereum Markets">
+        <div class="overlay"></div>
+        <div class="content">
+          <h3>Ethereum Markets</h3>
+          <p>Institutional trading desk</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1642104704074-907c0698cbd9?q=80&w=1200&auto=format&fit=crop" alt="Crypto Analytics">
+        <div class="overlay"></div>
+        <div class="content">
+          <h3>Crypto Analytics</h3>
+          <p>AI-powered market insights</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?q=80&w=1200&auto=format&fit=crop" alt="Trading Workspace">
+        <div class="overlay"></div>
+        <div class="content">
+          <h3>Trading Workspace</h3>
+          <p>Multi-monitor execution setup</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM ROW -->
+  <div class="marquee-wrapper reveal">
+    <div class="fade-left"></div>
+    <div class="fade-right"></div>
+    <div class="marquee-track move-left">
+      <!-- CARD 5 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" alt="Futures Dashboard">
+        <div class="overlay"></div>
+        <div class="content">
+          <h3>Futures Dashboard</h3>
+          <p>Derivatives monitoring system</p>
+        </div>
+      </div>
+      <!-- CARD 6 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=1200&auto=format&fit=crop" alt="Forex + Crypto">
+        <div class="overlay"></div>
+        <div class="content">
+          <h3>Forex + Crypto</h3>
+          <p>Cross-market liquidity engine</p>
+        </div>
+      </div>
+      <!-- CARD 7 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1642790551116-18e150f248e5?q=80&w=1200&auto=format&fit=crop" alt="Market Intelligence">
+        <div class="overlay"></div>
+        <div class="content">
+          <h3>Market Intelligence</h3>
+          <p>Real-time volatility analysis</p>
+        </div>
+      </div>
+      <!-- CARD 8 -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1640340434855-6084b1f4901c?q=80&w=1200&auto=format&fit=crop" alt="Web3 Exchange">
+        <div class="overlay"></div>
+        <div class="content">
+          <h3>Web3 Exchange</h3>
+          <p>Decentralized trading systems</p>
+        </div>
+      </div>
+      <!-- DUPLICATES FOR INFINITE SCROLL -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" alt="Futures Dashboard">
+        <div class="overlay"></div>
+        <div class="content">
+          <h3>Futures Dashboard</h3>
+          <p>Derivatives monitoring system</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=1200&auto=format&fit=crop" alt="Forex + Crypto">
+        <div class="overlay"></div>
+        <div class="content">
+          <h3>Forex + Crypto</h3>
+          <p>Cross-market liquidity engine</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1642790551116-18e150f248e5?q=80&w=1200&auto=format&fit=crop" alt="Market Intelligence">
+        <div class="overlay"></div>
+        <div class="content">
+          <h3>Market Intelligence</h3>
+          <p>Real-time volatility analysis</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1640340434855-6084b1f4901c?q=80&w=1200&auto=format&fit=crop" alt="Web3 Exchange">
+        <div class="overlay"></div>
+        <div class="content">
+          <h3>Web3 Exchange</h3>
+          <p>Decentralized trading systems</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LIVE MARKET WIDGET ═══ -->
+<section class="live-market-section" id="live-market" style="background: var(--dark); padding: 90px 48px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden;">
+  <!-- Light glow backdrop elements -->
+  <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px; height: 400px; background: radial-gradient(circle, rgba(0, 212, 255, 0.05) 0%, transparent 70%); pointer-events: none; z-index: 1;"></div>
+  
+  <div class="max-w reveal" style="position: relative; z-index: 2;">
+    <div class="section-label">MARKET VALUATION</div>
+    <h2 class="section-title">Live <span class="grad">Crypto Price Index</span></h2>
+    <p class="section-sub">Real-time asset prices and market metrics synchronized directly from the decentralized network layers.</p>
+    
+    <!-- Widget Wrapper Frame -->
+    <div class="gecko-widget-card" style="position: relative; overflow: hidden; background: rgba(8, 22, 45, 0.45); border: 1px solid var(--border2); border-radius: 24px; padding: 28px; backdrop-filter: blur(20px); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45), 0 0 35px rgba(0, 212, 255, 0.04); transition: all 0.35s ease-in-out;">
+      <!-- Futuristic Quantum Canvas Background -->
+      <canvas id="widget-bg-canvas" style="position: absolute; inset: 0; pointer-events: none; z-index: 1; border-radius: 24px; opacity: 0.85;"></canvas>
+      
+      <!-- Interactive Widget Layer -->
+      <div style="position: relative; z-index: 2; pointer-events: auto;">
+        <script src="https://widgets.coingecko.com/gecko-coin-market-ticker-list-widget.js"></script>
+        <gecko-coin-market-ticker-list-widget locale="en" dark-mode="true" transparent-background="true" outlined="true" initial-currency="usd"></gecko-coin-market-ticker-list-widget>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INSURANCE ═══ -->
+<section class="insurance-section" id="insurance">
+  <div class="max-w reveal">
+    <div class="ins-shield">🛡️</div>
+    <h2>Your Capital in <span>ArbiPro</span> Is<br>Protected by Our Insurance Fund</h2>
+    <div class="ins-amount">$3,000,000 USDT</div>
+    <p>In any unforeseen situation, you are guaranteed a full refund of your principal deposit. No conditions, no delays. Your capital is safe — always.</p>
+    <button class="btn-hero" onclick="alert('Learn more about insurance')">Learn More About Protection</button>
+    <div class="trust-badges">
+      <div class="trust-badge"><div class="tb-icon">🔒</div><div><div class="tb-val">256-bit SSL</div><div class="tb-sub">End-to-end encryption</div></div></div>
+      <div class="trust-badge"><div class="tb-icon">✅</div><div><div class="tb-val">KYC Verified</div><div class="tb-sub">All transactions</div></div></div>
+      <div class="trust-badge"><div class="tb-icon">🏦</div><div><div class="tb-val">$3M Fund</div><div class="tb-sub">Insurance pool</div></div></div>
+      <div class="trust-badge"><div class="tb-icon">⚡</div><div><div class="tb-val">Instant</div><div class="tb-sub">Withdrawals 24/7</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-cta reveal">
+    <h3>Ready to Maximize Your Crypto Spreads?</h3>
+    <p>Join over 24,000 active investors generating institutional-grade yields on auto-pilot.</p>
+    <div class="footer-cta-btns">
+      <button class="btn-primary" onclick="alert('Get Started')">Get Started →</button>
+      <button class="btn-outline" onclick="window.location.href='invest.html'">Calculate Earnings</button>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo-link"><div class="logo">ArbiPro</div></a>
+      <p>Next-generation machine learning arbitrage system executing thousands of automated low-risk trades every second.</p>
+      <div class="soc-icons">
+        <a class="soc-icon" href="#">𝕏</a>
+        <a class="soc-icon" href="#">Telegram</a>
+        <a class="soc-icon" href="#">Discord</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <a href="index.html">Live Engine</a>
+      <a href="invest.html">Invest Plans</a>
+      <a href="partners.html">Partnership</a>
+      <a href="transactions.html">Live Ledger</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About Company</a>
+      <a href="about.html#why">Why Us</a>
+      <a href="documents.html">Documents</a>
+      <a href="contact.html">Contacts</a>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <a href="learn.html">System Guide</a>
+      <a href="learn.html#about">How it works</a>
+      <a href="learn.html#faq">FAQ Panel</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 ArbiPro. All rights reserved. Premium Crypto Arbitrage Systems.</div>
+    <div style="display:flex;gap:20px;"><a href="#" style="color:inherit;text-decoration:none;">Privacy Policy</a><a href="#" style="color:inherit;text-decoration:none;">Terms of Service</a></div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT SIMULATION & 3D SYSTEM
+     ═══════════════════════════════════════════ -->
+<script>
+/* ─── 1. DYNAMIC NEON CONSTELLATION NODE NETWORK BACKDROP ─── */
+const canvas = document.getElementById('bg-canvas-3d');
+const ctx = canvas.getContext('2d');
+
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+});
+
+const particles = [];
+const particleCount = window.innerWidth < 768 ? 45 : 100;
+const connectionDist = 125; // max distance to draw line
+const mouseRadius = 180;    // radius of mouse gravity
+
+for (let i = 0; i < particleCount; i++) {
+  particles.push({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    vx: (Math.random() - 0.5) * 0.45,
+    vy: (Math.random() - 0.5) * 0.45,
+    size: Math.random() * 2 + 1.2,
+    color: Math.random() > 0.5 ? 'rgba(0, 212, 255,' : 'rgba(0, 255, 204,',
+    alpha: Math.random() * 0.5 + 0.4
+  });
+}
+
+let mX = 0, mY = 0;
+let mActive = false;
+let targetScrollY = window.scrollY;
+let currentScrollY = window.scrollY;
+
+window.addEventListener('mousemove', (e) => {
+  mX = e.clientX;
+  mY = e.clientY;
+  mActive = true;
+});
+
+window.addEventListener('mouseleave', () => {
+  mActive = false;
+});
+
+window.addEventListener('scroll', () => {
+  targetScrollY = window.scrollY;
+});
+
+function animateCanvas() {
+  ctx.clearRect(0, 0, width, height);
+  
+  // Smooth scroll interpolation
+  currentScrollY += (targetScrollY - currentScrollY) * 0.08;
+  const deltaScroll = targetScrollY - currentScrollY;
+  
+  for (let i = 0; i < particleCount; i++) {
+    const p = particles[i];
+    
+    // Smooth scroll physics impact (drifts particles slightly on scroll)
+    p.y += p.vy - deltaScroll * 0.02;
+    p.x += p.vx;
+    
+    // Wrap around boundaries
+    if (p.x < 0) p.x = width;
+    if (p.x > width) p.x = 0;
+    if (p.y < 0) p.y = height;
+    if (p.y > height) p.y = 0;
+    
+    // Mouse Gravitational Attraction
+    if (mActive) {
+      const dx = mX - p.x;
+      const dy = (mY + window.scrollY) - (p.y + currentScrollY); // adjust for scroll
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      
+      if (dist < mouseRadius) {
+        // pull towards mouse
+        const force = (mouseRadius - dist) / mouseRadius;
+        p.x += (dx / dist) * force * 0.65;
+        // keep inside canvas Y
+        const newY = p.y + ((dy - window.scrollY) / dist) * force * 0.65;
+        if (newY >= 0 && newY <= height) {
+          p.y = newY;
+        }
+      }
+    }
+    
+    // Draw Node
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = p.color + p.alpha + ')';
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = 'rgba(0, 212, 255, 0.4)';
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    
+    // Connections
+    for (let j = i + 1; j < particleCount; j++) {
+      const p2 = particles[j];
+      const dx = p.x - p2.x;
+      const dy = p.y - p2.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      
+      if (dist < connectionDist) {
+        // alpha drops as distance increases
+        const alpha = (1 - dist / connectionDist) * 0.16;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.strokeStyle = `rgba(0, 212, 255, ${alpha})`;
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
+      }
+    }
+  }
+  
+  requestAnimationFrame(animateCanvas);
+}
+animateCanvas();
+
+
+
+/* ─── 3. DYNAMIC SCROLL REVEAL (INTERSECTION OBSERVER) ─── */
+const revealOpts = {
+  root: null,
+  threshold: 0.1,
+  rootMargin: '0px 0px -40px 0px'
+};
+
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, revealOpts);
+
+document.querySelectorAll('.reveal').forEach(item => {
+  revealObserver.observe(item);
+});
+
+/* ─── 4. LIVE SIMULATION ENGINE (TICKERS & CHARTS) ─── */
+const rawTickers = [
+  { sym: 'BTC/USDT', price: 67842, chg: 2.34, up: true },
+  { sym: 'ETH/USDT', price: 3421.20, chg: 1.87, up: true },
+  { sym: 'SOL/USDT', price: 168.20, chg: 3.21, up: true },
+  { sym: 'BNB/USDT', price: 412.55, chg: 0.92, up: true },
+  { sym: 'XRP/USDT', price: 0.5842, chg: -0.43, up: false },
+  { sym: 'ADA/USDT', price: 0.4421, chg: 1.12, up: true },
+  { sym: 'DOGE/USDT', price: 0.1654, chg: -1.08, up: false },
+  { sym: 'DOT/USDT', price: 6.87, chg: 0.45, up: true }
+];
+
+const tickerInner = document.getElementById('tickerInner');
+let tickerHTML = '';
+for (let repeat = 0; repeat < 3; repeat++) {
+  rawTickers.forEach(item => {
+    const colorClass = item.up ? 'up' : 'dn';
+    const arrow = item.up ? '↑' : '↓';
+    const cleanPrice = item.price > 100 ? item.price.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}) : item.price;
+    tickerHTML += `
+      <div class="tick-item">
+        <span class="tick-sym">${item.sym}</span>
+        <span class="tick-price">$${cleanPrice}</span>
+        <span class="tick-chg ${colorClass}">${arrow} ${Math.abs(item.chg)}%</span>
+      </div>
+    `;
+  });
+}
+if (tickerInner) tickerInner.innerHTML = tickerHTML;
+
+let spotBalVal = 6837.98;
+let perpBalVal = 4412.12;
+
+setInterval(() => {
+  const btcChgVal = (Math.random() - 0.48) * 45;
+  const btcElem = document.getElementById('btcRate');
+  if (btcElem) {
+    let currentBtc = parseFloat(btcElem.innerText.replace('$', '').replace(',', ''));
+    let newBtc = currentBtc + btcChgVal;
+    btcElem.innerText = '$' + newBtc.toLocaleString(undefined, {minimumFractionDigits:0, maximumFractionDigits:0});
+  }
+  
+  spotBalVal += (Math.random() - 0.42) * 1.5;
+  perpBalVal += (Math.random() - 0.42) * 0.9;
+  
+  const s1 = document.getElementById('spotBal');
+  const s2 = document.getElementById('spotBal2');
+  if (s1 && s2) {
+    const formatted = '$' + spotBalVal.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+    s1.innerText = formatted;
+    s2.innerText = formatted;
+  }
+  
+  const p1 = document.getElementById('perpBal');
+  const p2 = document.getElementById('perpBal2');
+  if (p1 && p2) {
+    const formatted = '$' + perpBalVal.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+    p1.innerText = formatted;
+    p2.innerText = formatted;
+  }
+}, 2000);
+
+/* Sweep gauge on load */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const path = document.getElementById('gaugePath');
+    if (path) {
+      path.style.strokeDasharray = '134 172';
+    }
+    
+    const num = document.getElementById('gaugeNum');
+    if (num) {
+      let currentVal = 24;
+      const interval = setInterval(() => {
+        currentVal++;
+        num.innerText = currentVal + '%';
+        if (currentVal >= 78) clearInterval(interval);
+      }, 25);
+    }
+  }, 400);
+});
+
+/* live transaction stream */
+setInterval(() => {
+  const txList = document.getElementById('txList');
+  if (txList) {
+    const coinNames = [
+      { sym: 'BTC', name: 'Bitcoin', bg: 'linear-gradient(135deg,#f7931a,#ffb347)' },
+      { sym: 'ETH', name: 'Ethereum', bg: 'linear-gradient(135deg,#627eea,#a78bfa)' },
+      { sym: 'SOL', name: 'Solana', bg: 'linear-gradient(135deg,#9945ff,#14f195)' },
+      { sym: 'BNB', name: 'BNB', bg: 'linear-gradient(135deg,#f3ba2f,#ffe066)' }
+    ];
+    const coin = coinNames[Math.floor(Math.random() * coinNames.length)];
+    const spreadPct = (Math.random() * 2 + 0.5).toFixed(2);
+    
+    const item = document.createElement('div');
+    item.className = 'tx-item';
+    item.style.opacity = 0;
+    item.style.transform = 'translateY(-10px)';
+    item.style.transition = 'all 0.5s ease';
+    
+    item.innerHTML = `
+      <div class="tx-icon" style="background:${coin.bg}">${coin.sym === 'ETH' ? 'Ξ' : coin.sym}</div>
+      <div class="tx-info"><div class="tx-name">Smart Routing</div><div class="tx-sub">${coin.name} Sweep</div></div>
+      <div class="tx-right"><div class="tx-time">Just now</div><div class="tx-val up">+${spreadPct}%</div></div>
+    `;
+    
+    txList.insertBefore(item, txList.firstChild);
+    
+    setTimeout(() => {
+      item.style.opacity = 1;
+      item.style.transform = 'translateY(0)';
+    }, 50);
+    
+    const tItems = txList.querySelectorAll('.tx-item');
+    if (tItems.length > 3) {
+      tItems[tItems.length - 1].remove();
+    }
+  }
+}, 3500);
+
+/* Antigravity cursor particles */
+const cursorCanvas = document.getElementById('cursor-canvas');
+const cursorCtx = cursorCanvas.getContext('2d');
+const heroSection = document.getElementById('home');
+
+let cWidth = cursorCanvas.width = heroSection.clientWidth;
+let cHeight = cursorCanvas.height = heroSection.clientHeight;
+
+window.addEventListener('resize', () => {
+  cWidth = cursorCanvas.width = heroSection.clientWidth;
+  cHeight = cursorCanvas.height = heroSection.clientHeight;
+});
+
+const cursorParticles = [];
+
+heroSection.addEventListener('mousemove', (e) => {
+  const rect = heroSection.getBoundingClientRect();
+  const mouseX = e.clientX - rect.left;
+  const mouseY = e.clientY - rect.top;
+  for (let i = 0; i < 2; i++) {
+    cursorParticles.push({
+      x: mouseX,
+      y: mouseY,
+      vx: (Math.random() - 0.5) * 1.6,
+      vy: -Math.random() * 1.2 - 0.6,
+      size: Math.random() * 4 + 2,
+      color: Math.random() > 0.5 ? 'rgba(0, 212, 255,' : 'rgba(0, 255, 204,',
+      alpha: 1
+    });
+  }
+});
+
+heroSection.addEventListener('click', (e) => {
+  const rect = heroSection.getBoundingClientRect();
+  const mouseX = e.clientX - rect.left;
+  const mouseY = e.clientY - rect.top;
+  for (let i = 0; i < 15; i++) {
+    cursorParticles.push({
+      x: mouseX,
+      y: mouseY,
+      vx: (Math.random() - 0.5) * 4.5,
+      vy: -Math.random() * 3.5 - 1.2,
+      size: Math.random() * 5 + 3,
+      color: Math.random() > 0.5 ? 'rgba(0, 212, 255,' : 'rgba(0, 255, 204,',
+      alpha: 1
+    });
+  }
+});
+
+function animateCursor() {
+  cursorCtx.clearRect(0, 0, cWidth, cHeight);
+  
+  for (let i = cursorParticles.length - 1; i >= 0; i--) {
+    const p = cursorParticles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy -= 0.04;
+    p.alpha -= 0.022;
+    
+    if (p.alpha <= 0) {
+      cursorParticles.splice(i, 1);
+      continue;
+    }
+    
+    cursorCtx.beginPath();
+    cursorCtx.arc(p.x, p.y, p.size * p.alpha, 0, Math.PI * 2);
+    cursorCtx.fillStyle = p.color + p.alpha + ')';
+    cursorCtx.shadowBlur = 10;
+    cursorCtx.shadowColor = 'rgba(0, 212, 255, 0.4)';
+    cursorCtx.fill();
+    cursorCtx.shadowBlur = 0;
+  }
+  
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+/* ─── 5. FUTURISTIC QUANTUM WIDGET BACKDROP ANIMATION ─── */
+const wCanvas = document.getElementById('widget-bg-canvas');
+if (wCanvas) {
+  const wCtx = wCanvas.getContext('2d');
+  let wWidth = wCanvas.width = wCanvas.offsetWidth || 500;
+  let wHeight = wCanvas.height = wCanvas.offsetHeight || 400;
+
+  // Sync canvas dimensions instantly on card reflows
+  const resizeObserver = new ResizeObserver(entries => {
+    for (let entry of entries) {
+      wWidth = wCanvas.width = entry.contentRect.width;
+      wHeight = wCanvas.height = entry.contentRect.height;
+    }
+  });
+  resizeObserver.observe(wCanvas.parentElement);
+
+  const wNodes = [];
+  const wNodeCount = 38; // Dense node grid for high-fidelity web mesh
+
+  for (let i = 0; i < wNodeCount; i++) {
+    wNodes.push({
+      x: Math.random() * wWidth,
+      y: Math.random() * wHeight,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      size: Math.random() * 2.0 + 1.2,
+      color: Math.random() > 0.45 ? 'rgba(0, 212, 255,' : 'rgba(0, 245, 160,',
+      alpha: Math.random() * 0.35 + 0.3,
+      pulseSpeed: Math.random() * 0.04 + 0.015,
+      pulseTime: Math.random() * Math.PI
+    });
+  }
+
+  let wMouseX = 0, wMouseY = 0;
+  let wMouseActive = false;
+
+  wCanvas.parentElement.addEventListener('mousemove', (e) => {
+    const rect = wCanvas.getBoundingClientRect();
+    wMouseX = e.clientX - rect.left;
+    wMouseY = e.clientY - rect.top;
+    wMouseActive = true;
+  });
+
+  wCanvas.parentElement.addEventListener('mouseleave', () => {
+    wMouseActive = false;
+  });
+
+  let scanY = 0;
+
+  function animateWidgetBg() {
+    wCtx.clearRect(0, 0, wWidth, wHeight);
+    
+    // Draw cyber digital scanning grid
+    wCtx.strokeStyle = 'rgba(0, 180, 255, 0.045)';
+    wCtx.lineWidth = 1;
+    const gridSize = 28;
+    const gridOffset = (Date.now() / 120) % gridSize;
+    
+    for (let x = gridOffset; x < wWidth; x += gridSize) {
+      wCtx.beginPath();
+      wCtx.moveTo(x, 0);
+      wCtx.lineTo(x, wHeight);
+      wCtx.stroke();
+    }
+    for (let y = gridOffset; y < wHeight; y += gridSize) {
+      wCtx.beginPath();
+      wCtx.moveTo(0, y);
+      wCtx.lineTo(wWidth, y);
+      wCtx.stroke();
+    }
+    
+    // Moving cyberpunk scanline sweep
+    scanY += 1.4;
+    if (scanY > wHeight) scanY = -35;
+    
+    const scanGrad = wCtx.createLinearGradient(0, scanY, 0, scanY + 30);
+    scanGrad.addColorStop(0, 'rgba(0, 212, 255, 0)');
+    scanGrad.addColorStop(0.5, 'rgba(0, 255, 204, 0.085)');
+    scanGrad.addColorStop(1, 'rgba(0, 212, 255, 0)');
+    
+    wCtx.fillStyle = scanGrad;
+    wCtx.fillRect(0, scanY, wWidth, 30);
+
+    // ─── CYBER OSCILLATOR PRICE WAVEFORMS ───
+    const waveCount = 2;
+    const timeFactor = Date.now() * 0.0015;
+    
+    for (let w = 0; w < waveCount; w++) {
+      wCtx.beginPath();
+      wCtx.lineWidth = w === 0 ? 1.5 : 1.0;
+      wCtx.strokeStyle = w === 0 ? 'rgba(0, 212, 255, 0.18)' : 'rgba(0, 255, 204, 0.14)';
+      
+      // Shadow glow for first wave
+      if (w === 0) {
+        wCtx.shadowColor = 'rgba(0, 212, 255, 0.35)';
+        wCtx.shadowBlur = 8;
+      }
+      
+      const amplitude = w === 0 ? 35 : 22;
+      const frequency = w === 0 ? 0.007 : 0.012;
+      const speed = w === 0 ? timeFactor : -timeFactor * 0.8;
+      const baseY = wHeight * (0.45 + w * 0.1);
+      
+      for (let x = 0; x < wWidth; x += 3) {
+        const y = baseY + Math.sin(x * frequency + speed) * amplitude + 
+                  Math.cos(x * 0.003 - speed * 0.5) * (amplitude * 0.3);
+                  
+        if (x === 0) {
+          wCtx.moveTo(x, y);
+        } else {
+          wCtx.lineTo(x, y);
+        }
+      }
+      wCtx.stroke();
+      wCtx.shadowBlur = 0; // Reset
+    }
+
+    // Draw moving signal coordinates on the waveforms
+    const dotCount = 4;
+    for (let d = 0; d < dotCount; d++) {
+      const dTime = timeFactor * 0.2 + d * (Math.PI / 2);
+      const dotX = ((dTime * 150) % (wWidth + 60)) - 30;
+      if (dotX >= 0 && dotX <= wWidth) {
+        const dotY = (wHeight * 0.5) + Math.sin(dotX * 0.007 + timeFactor) * 35 + 
+                     Math.cos(dotX * 0.003 - timeFactor * 0.5) * 10;
+        
+        wCtx.beginPath();
+        wCtx.arc(dotX, dotY, 3, 0, Math.PI * 2);
+        wCtx.fillStyle = '#00ffcc';
+        wCtx.shadowColor = '#00ffcc';
+        wCtx.shadowBlur = 10;
+        wCtx.fill();
+        wCtx.shadowBlur = 0;
+        
+        // Draw coordinate text label
+        wCtx.fillStyle = 'rgba(0, 255, 204, 0.45)';
+        wCtx.font = '7px monospace';
+        wCtx.fillText(`[SIG_${d}_VAL: ${(dotY/wHeight).toFixed(3)}]`, dotX + 8, dotY + 2);
+      }
+    }
+    
+    // L-shaped pulsing cyber-corner brackets
+    const bracketSize = 20;
+    const bracketWidth = 2;
+    
+    // Compute scanline proximity for top and bottom corner brackets
+    const topGlow = Math.max(0, 1 - Math.abs(scanY - 15) / 100);
+    const bottomGlow = Math.max(0, 1 - Math.abs(scanY - (wHeight - 15)) / 100);
+    
+    // Top Brackets Drawing
+    wCtx.strokeStyle = `rgba(0, 212, 255, ${0.35 + topGlow * 0.55})`;
+    wCtx.lineWidth = bracketWidth + topGlow * 0.8;
+    wCtx.shadowColor = 'rgba(0, 255, 204, 0.85)';
+    wCtx.shadowBlur = topGlow * 12;
+    
+    // Top-Left
+    wCtx.beginPath();
+    wCtx.moveTo(12, 12 + bracketSize);
+    wCtx.lineTo(12, 12);
+    wCtx.lineTo(12 + bracketSize, 12);
+    wCtx.stroke();
+
+    // Top-Right
+    wCtx.beginPath();
+    wCtx.moveTo(wWidth - 12, 12 + bracketSize);
+    wCtx.lineTo(wWidth - 12, 12);
+    wCtx.lineTo(wWidth - 12 - bracketSize, 12);
+    wCtx.stroke();
+    
+    // Bottom Brackets Drawing
+    wCtx.strokeStyle = `rgba(0, 212, 255, ${0.35 + bottomGlow * 0.55})`;
+    wCtx.lineWidth = bracketWidth + bottomGlow * 0.8;
+    wCtx.shadowBlur = bottomGlow * 12;
+    
+    // Bottom-Left
+    wCtx.beginPath();
+    wCtx.moveTo(12, wHeight - 12 - bracketSize);
+    wCtx.lineTo(12, wHeight - 12);
+    wCtx.lineTo(12 + bracketSize, wHeight - 12);
+    wCtx.stroke();
+
+    // Bottom-Right
+    wCtx.beginPath();
+    wCtx.moveTo(wWidth - 12, wHeight - 12 - bracketSize);
+    wCtx.lineTo(wWidth - 12, wHeight - 12);
+    wCtx.lineTo(wWidth - 12 - bracketSize, wHeight - 12);
+    wCtx.stroke();
+    
+    // Reset shadow blur
+    wCtx.shadowBlur = 0;
+    
+    // Quantum node physics and rendering
+    for (let i = 0; i < wNodeCount; i++) {
+      const n = wNodes[i];
+      
+      // Interactive mouse gravity pulling particles smoothly
+      if (wMouseActive) {
+        const dx = wMouseX - n.x;
+        const dy = wMouseY - n.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120) {
+          const force = (120 - dist) / 120;
+          n.x += (dx / dist) * force * 0.75;
+          n.y += (dy / dist) * force * 0.75;
+        }
+      }
+      
+      n.x += n.vx;
+      n.y += n.vy;
+      n.pulseTime += n.pulseSpeed;
+      
+      // Wrap nodes around the card borders
+      if (n.x < 0) n.x = wWidth;
+      if (n.x > wWidth) n.x = 0;
+      if (n.y < 0) n.y = wHeight;
+      if (n.y > wHeight) n.y = 0;
+      
+      let mouseGlow = 0;
+      if (wMouseActive) {
+        const dx = wMouseX - n.x;
+        const dy = wMouseY - n.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 90) {
+          mouseGlow = (1 - dist / 90) * 0.5;
+        }
+      }
+      
+      const currentAlpha = n.alpha + Math.sin(n.pulseTime) * 0.18 + mouseGlow;
+      const finalAlpha = Math.max(0.12, Math.min(0.9, currentAlpha));
+      
+      wCtx.beginPath();
+      wCtx.arc(n.x, n.y, n.size, 0, Math.PI * 2);
+      wCtx.fillStyle = n.color + finalAlpha + ')';
+      wCtx.fill();
+      
+      // Dynamic interconnecting neural threads
+      for (let j = i + 1; j < wNodeCount; j++) {
+        const n2 = wNodes[j];
+        const dx = n.x - n2.x;
+        const dy = n.y - n2.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        
+        if (dist < 80) {
+          const connAlpha = (1 - dist / 80) * 0.11 * finalAlpha;
+          wCtx.beginPath();
+          wCtx.moveTo(n.x, n.y);
+          wCtx.lineTo(n2.x, n2.y);
+          wCtx.strokeStyle = `rgba(0, 212, 255, ${connAlpha})`;
+          wCtx.lineWidth = 0.65;
+          wCtx.stroke();
+        }
+      }
+    }
+    
+    requestAnimationFrame(animateWidgetBg);
+  }
+  animateWidgetBg();
+}
+</script>
+
+</body>
+</html>

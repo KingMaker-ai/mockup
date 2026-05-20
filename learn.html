@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn — ArbiPro</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ─── ADVANCED 3D PARALLAX ISOMETRIC CIRCUIT & MASCOT HUD ─── */
+.header-split {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
+  align-items: center;
+  width: 100%;
+}
+
+.partner-viewport {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.parallax-container {
+  position: relative;
+  width: 440px;
+  height: 440px;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.parallax-layer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+/* Page Header split styles */
+.header-left {
+  text-align: left;
+}
+
+/* Animations for Isometric Explainer Circuit */
+@keyframes ripple {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  50% { transform: scale(1.1); opacity: 0.3; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+.router-core-pulse {
+  transform-origin: 250px 140px;
+  animation: router-breathe 2s ease-in-out infinite alternate;
+}
+@keyframes router-breathe {
+  from { transform: scale(0.9); filter: drop-shadow(0 0 4px var(--cyan)) brightness(0.9); }
+  to { transform: scale(1.1); filter: drop-shadow(0 0 16px var(--cyan)) brightness(1.25); }
+}
+
+/* ─── 3-WAY PATH GRID LAYOUT ─── */
+.path-grid-3way {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1.2fr;
+  gap: 36px;
+  align-items: center;
+  margin-top: 48px;
+}
+
+/* ─── 1. HOLOGRAPHIC LIVE TRADING TICKERS ─── */
+.ticker-console-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.holographic-card {
+  background: rgba(8, 22, 45, 0.45) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 18px;
+  backdrop-filter: blur(16px);
+  padding: 18px 22px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4), 0 0 15px rgba(0, 212, 255, 0.02);
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transform-style: preserve-3d;
+  perspective: 800px;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+.holographic-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--cyan), var(--blue));
+  border-radius: 4px 0 0 4px;
+  transition: all 0.3s;
+}
+.holographic-card:hover {
+  border-color: var(--cyan) !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5), 0 0 25px rgba(0, 212, 255, 0.15);
+  background: rgba(8, 22, 45, 0.6) !important;
+  transform: translateY(-4px) translateZ(10px) rotateX(1deg);
+}
+.holographic-card:hover::before {
+  background: linear-gradient(180deg, var(--cyan2), var(--cyan));
+  width: 5px;
+}
+.hologram-beacon {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: beacon-pulse 1.6s infinite;
+}
+@keyframes beacon-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 12px var(--green); }
+}
+
+/* ─── 2. ROBO-ARBI CARTOON MASCOT DISPLAY PANEL ─── */
+.mascot-display-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  min-height: 450px;
+  padding: 30px 24px 24px;
+  background: rgba(8, 22, 45, 0.25);
+  border: 1px solid var(--border2);
+  border-radius: 28px;
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 0 35px rgba(0, 212, 255, 0.03), 0 15px 45px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s ease;
+}
+.mascot-display-wrap:hover {
+  border-color: rgba(0, 212, 255, 0.4);
+  box-shadow: inset 0 0 45px rgba(0, 212, 255, 0.05), 0 20px 55px rgba(0, 0, 0, 0.4);
+}
+.speech-bubble-neon {
+  position: relative;
+  background: rgba(6, 15, 33, 0.88);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 16px 22px;
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  width: 100%;
+  max-width: 290px;
+  text-align: center;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 15px rgba(0, 212, 255, 0.08);
+  backdrop-filter: blur(12px);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border-bottom: 2px solid rgba(0, 212, 255, 0.2);
+}
+.speech-bubble-neon::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 9px 9px 0;
+  border-style: solid;
+  border-color: rgba(6, 15, 33, 0.88) transparent;
+  display: block;
+  width: 0;
+  transition: all 0.3s;
+}
+.speech-bubble-neon::before {
+  content: '';
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 10px 10px 0;
+  border-style: solid;
+  border-color: var(--border2) transparent;
+  display: block;
+  width: 0;
+  z-index: -1;
+  transition: all 0.3s;
+}
+.speech-bubble-neon span.speech-highlight {
+  color: var(--cyan);
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.35);
+}
+
+/* Mascot SVG vector classes */
+.robo-arbi-svg {
+  filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.5));
+}
+.robo-float {
+  animation: robo-float 4.5s ease-in-out infinite;
+}
+@keyframes robo-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+.robo-eye-left, .robo-eye-right {
+  transform-origin: 50% 50%;
+  animation: robo-blink 4.2s infinite;
+}
+@keyframes robo-blink {
+  0%, 96%, 100% { transform: scaleY(1); }
+  98% { transform: scaleY(0.08); }
+}
+.robo-arm-left {
+  transform-origin: 53px 155px;
+  animation: robo-wave-l 3.2s ease-in-out infinite alternate;
+}
+@keyframes robo-wave-l {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-8deg) translateY(-2px); }
+}
+.robo-arm-right {
+  transform-origin: 147px 155px;
+  animation: robo-wave-r 3.2s ease-in-out infinite alternate;
+}
+@keyframes robo-wave-r {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(8deg) translateY(-2px); }
+}
+.robo-antenna-glow {
+  animation: robo-ant-glow 2s infinite alternate;
+}
+@keyframes robo-ant-glow {
+  0% { filter: drop-shadow(0 0 2px #00ffcc) brightness(0.8); opacity: 0.6; }
+  100% { filter: drop-shadow(0 0 14px #00ffcc) brightness(1.25); opacity: 1; }
+}
+.robo-shadow {
+  transform-origin: 100px 225px;
+  animation: robo-sh-scale 4.5s ease-in-out infinite;
+}
+@keyframes robo-sh-scale {
+  0%, 100% { transform: scale(1); opacity: 0.45; }
+  50% { transform: scale(0.85); opacity: 0.2; }
+}
+
+/* ─── 3. INTERACTIVE STEP CARDS ─── */
+.path-step {
+  background: rgba(8, 22, 45, 0.45) !important;
+  border: 1px solid var(--border) !important;
+  backdrop-filter: blur(14px);
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1) !important;
+  transform-style: preserve-3d;
+  perspective: 800px;
+}
+.path-step:hover, .path-step.active {
+  border-color: var(--cyan) !important;
+  background: rgba(0, 212, 255, 0.05) !important;
+  transform: translate3d(8px, -4px, 15px) !important;
+  box-shadow: 0 15px 35px rgba(0, 212, 255, 0.15), 0 0 10px rgba(0, 212, 255, 0.05) !important;
+}
+.path-step.active {
+  border-color: var(--cyan2) !important;
+  background: rgba(0, 255, 204, 0.06) !important;
+}
+.path-step .step-num {
+  transition: all 0.3s;
+}
+.path-step:hover .step-num, .path-step.active .step-num {
+  box-shadow: 0 0 12px var(--cyan);
+  transform: scale(1.05);
+}
+
+/* ─── FAQ PANEL REFLECTIONS ─── */
+.faq-item {
+  background: rgba(8, 22, 45, 0.45) !important;
+  border: 1px solid var(--border) !important;
+  backdrop-filter: blur(14px);
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.faq-item.open, .faq-item:hover {
+  border-color: var(--cyan) !important;
+  box-shadow: 0 10px 30px rgba(0, 212, 255, 0.12);
+  transform: translateY(-2px);
+}
+.faq-q {
+  font-family: 'Space Grotesk', sans-serif;
+}
+.faq-item.open .faq-tog {
+  background: var(--blue) !important;
+  box-shadow: 0 0 10px var(--blue);
+}
+
+/* ─── responsive breakpoints ─── */
+@media (max-width: 1100px) {
+  .header-split {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 36px;
+  }
+  .header-left, .header-left * {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .header-btns {
+    justify-content: center;
+  }
+  .path-grid-3way {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .mascot-display-wrap {
+    order: -1; /* Mascot stays in center on tablets */
+  }
+}
+@media (max-width: 768px) {
+  .partner-viewport {
+    height: 320px;
+  }
+  .parallax-container {
+    width: 320px;
+    height: 320px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Interactive Dynamic Constellation Backdrop Canvas -->
+<canvas id="bg-canvas-3d"></canvas>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="logo-link"><div class="logo">ArbiPro</div></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    
+    <!-- Dropdown: About us -->
+    <div class="dropdown">
+      <div class="dropdown-trigger">About us</div>
+      <div class="dropdown-menu">
+        <a href="about.html" class="dropdown-item">About company</a>
+        <a href="about.html#why" class="dropdown-item">Why us</a>
+        <a href="transactions.html" class="dropdown-item">Arbitration transactions</a>
+        <a href="documents.html" class="dropdown-item">Documents</a>
+      </div>
+    </div>
+    
+    <a href="invest.html">Invest</a>
+    <a href="partners.html">For partners</a>
+    
+    <!-- Dropdown: Learn -->
+    <div class="dropdown">
+      <div class="dropdown-trigger">Learn</div>
+      <div class="dropdown-menu">
+        <a href="learn.html" class="dropdown-item">Guide</a>
+        <a href="learn.html#about" class="dropdown-item">About arbitration</a>
+        <a href="learn.html#faq" class="dropdown-item">FAQ</a>
+      </div>
+    </div>
+    
+    <a href="contact.html">Contacts</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-outline" onclick="alert('Sign In')">Sign In</button>
+    <button class="btn-primary" onclick="alert('Get Started')">Get Started →</button>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-header" id="home" style="position:relative; overflow:hidden;">
+  <!-- Antigravity Cursor Canvas -->
+  <canvas id="cursor-canvas"></canvas>
+  
+  <div class="max-w" style="position:relative; z-index:2;">
+    <div class="header-split">
+      <div class="header-left">
+        <div class="section-label" style="text-align: left; margin-left: 0;">SYSTEM GUIDE</div>
+        <h1 class="section-title reveal" style="text-align: left; margin-bottom: 20px;">Educational<br><span class="grad">Academy</span></h1>
+        <p class="section-sub reveal" style="text-align: left; margin-left: 0; margin-bottom: 32px; max-width: 480px;">Master the concepts of cross-exchange crypto arbitrage and learn how to generate consistent quantitative returns under the guidance of our AI system guide.</p>
+        <div class="header-btns reveal" style="display: flex; gap: 16px;">
+          <button class="btn-primary" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">Get Started Guide ↓</button>
+          <button class="btn-outline" onclick="document.getElementById('faq').scrollIntoView({behavior: 'smooth'})">Read FAQs</button>
+        </div>
+      </div>
+      
+      <!-- 3D Parallax Isometric Circuit Container -->
+      <div class="partner-viewport" id="parallax-viewport">
+        <div class="parallax-container">
+          <!-- Layer 1: Tech Coordinate Grid (Depth 0.05) -->
+          <div class="parallax-layer" data-depth="0.05">
+            <svg viewBox="0 0 500 460" width="100%" height="100%">
+              <g stroke="rgba(0, 212, 255, 0.05)" stroke-width="1" fill="none">
+                <!-- Isometric horizontal coordinates -->
+                <line x1="50" y1="360" x2="450" y2="160" />
+                <line x1="50" y1="390" x2="450" y2="190" />
+                <line x1="50" y1="330" x2="450" y2="130" />
+                <line x1="50" y1="420" x2="450" y2="220" />
+                <!-- Isometric vertical coordinates -->
+                <line x1="50" y1="160" x2="450" y2="360" />
+                <line x1="50" y1="190" x2="450" y2="390" />
+                <line x1="50" y1="130" x2="450" y2="330" />
+                <line x1="50" y1="220" x2="450" y2="420" />
+              </g>
+            </svg>
+          </div>
+          
+          <!-- Layer 2: Lasers & Streaming Data Packets (Depth 0.22) -->
+          <div class="parallax-layer" data-depth="0.22">
+            <svg viewBox="0 0 500 460" width="100%" height="100%">
+              <defs>
+                <linearGradient id="gradient-a-path" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#00f5a0" stop-opacity="0.1" />
+                  <stop offset="100%" stop-color="#00d4ff" stop-opacity="0.6" />
+                </linearGradient>
+                <linearGradient id="gradient-b-path" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.6" />
+                  <stop offset="100%" stop-color="#ff5fa4" stop-opacity="0.1" />
+                </linearGradient>
+                <filter id="neon-glow-filter-head">
+                  <feGaussianBlur stdDeviation="3.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <!-- Glowing physical pathways -->
+              <path d="M 100 220 C 150 180, 180 165, 250 140" fill="none" stroke="url(#gradient-a-path)" stroke-width="2.5" stroke-dasharray="4 6" />
+              <path d="M 250 140 C 320 165, 350 180, 400 220" fill="none" stroke="url(#gradient-b-path)" stroke-width="2.5" stroke-dasharray="4 6" />
+              
+              <!-- Gliding physical data packets -->
+              <circle r="4.5" fill="#00ffcc" filter="url(#neon-glow-filter-head)">
+                <animateMotion dur="2.8s" repeatCount="indefinite" path="M 100 220 C 150 180, 180 165, 250 140" />
+              </circle>
+              <circle r="4.5" fill="#00ffcc" filter="url(#neon-glow-filter-head)">
+                <animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite" path="M 100 220 C 150 180, 180 165, 250 140" />
+              </circle>
+              
+              <circle r="4.5" fill="#ff5fa4" filter="url(#neon-glow-filter-head)">
+                <animateMotion dur="2.8s" repeatCount="indefinite" path="M 250 140 C 320 165, 350 180, 400 220" />
+              </circle>
+              <circle r="4.5" fill="#ff5fa4" filter="url(#neon-glow-filter-head)">
+                <animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite" path="M 250 140 C 320 165, 350 180, 400 220" />
+              </circle>
+            </svg>
+          </div>
+          
+          <!-- Layer 3: Main Glass Server Towers & Price Banners (Depth 0.42) -->
+          <div class="parallax-layer" data-depth="0.42">
+            <svg viewBox="0 0 500 460" width="100%" height="100%">
+              <defs>
+                <linearGradient id="server-rack-gradient-head" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(12, 30, 53, 0.85)" />
+                  <stop offset="100%" stop-color="rgba(4, 13, 26, 0.95)" />
+                </linearGradient>
+              </defs>
+              
+              <!-- 1. LEFT TOWER: EXCHANGE A (Buy Node) -->
+              <g class="tower-a">
+                <!-- Base plate -->
+                <polygon points="60,300 100,280 140,300 100,320" fill="rgba(0, 245, 160, 0.1)" stroke="#00f5a0" stroke-width="1.5" />
+                <!-- Server rack panels -->
+                <polygon points="70,300 70,240 100,220 100,280" fill="url(#server-rack-gradient-head)" stroke="#00f5a0" stroke-width="1" />
+                <polygon points="100,280 100,220 130,240 130,300" fill="rgba(8, 22, 45, 0.9)" stroke="#00f5a0" stroke-width="1" />
+                <!-- Top plate -->
+                <polygon points="70,240 100,220 130,240 100,260" fill="rgba(0, 245, 160, 0.2)" stroke="#00f5a0" stroke-width="1.5" />
+                <!-- Neon Blinking indicators -->
+                <circle cx="85" cy="250" r="2" fill="#00ffcc" />
+                <circle cx="85" cy="265" r="2" fill="#00ffcc" />
+                <circle cx="115" cy="250" r="2" fill="#00ffcc" />
+                <circle cx="115" cy="265" r="2" fill="#00ffcc" />
+                
+                <!-- Floating Info Panel -->
+                <g transform="translate(100, 185)">
+                  <rect x="-48" y="-18" width="96" height="26" rx="6" fill="rgba(4, 13, 26, 0.9)" stroke="#00f5a0" stroke-width="1.2" />
+                  <text x="0" y="-6" font-family="'Space Grotesk', sans-serif" font-size="8" font-weight="bold" fill="#ffffff" text-anchor="middle">EXCHANGE A</text>
+                  <text x="0" y="4" font-family="'Space Mono', monospace" font-size="6" font-weight="bold" fill="#00f5a0" text-anchor="middle">BUY RATE: $67,500</text>
+                </g>
+              </g>
+              
+              <!-- 2. RIGHT TOWER: EXCHANGE B (Sell Node) -->
+              <g class="tower-b">
+                <!-- Base plate -->
+                <polygon points="360,300 400,280 440,300 400,320" fill="rgba(255, 95, 164, 0.1)" stroke="#ff5fa4" stroke-width="1.5" />
+                <!-- Server rack panels -->
+                <polygon points="370,300 370,240 400,220 400,280" fill="url(#server-rack-gradient-head)" stroke="#ff5fa4" stroke-width="1" />
+                <polygon points="400,280 400,220 430,240 430,300" fill="rgba(8, 22, 45, 0.9)" stroke="#ff5fa4" stroke-width="1" />
+                <!-- Top plate -->
+                <polygon points="370,240 400,220 430,240 400,260" fill="rgba(255, 95, 164, 0.2)" stroke="#ff5fa4" stroke-width="1.5" />
+                <!-- Neon indicator lights -->
+                <circle cx="385" cy="250" r="2" fill="#ff5fa4" />
+                <circle cx="385" cy="265" r="2" fill="#ff5fa4" />
+                <circle cx="415" cy="250" r="2" fill="#ff5fa4" />
+                <circle cx="415" cy="265" r="2" fill="#ff5fa4" />
+                
+                <!-- Floating Info Panel -->
+                <g transform="translate(400, 185)">
+                  <rect x="-48" y="-18" width="96" height="26" rx="6" fill="rgba(4, 13, 26, 0.9)" stroke="#ff5fa4" stroke-width="1.2" />
+                  <text x="0" y="-6" font-family="'Space Grotesk', sans-serif" font-size="8" font-weight="bold" fill="#ffffff" text-anchor="middle">EXCHANGE B</text>
+                  <text x="0" y="4" font-family="'Space Mono', monospace" font-size="6" font-weight="bold" fill="#ff5fa4" text-anchor="middle">SELL RATE: $67,850</text>
+                </g>
+              </g>
+              
+              <!-- 3. CENTER TOWER: ARBIPRO CORE ENGINE -->
+              <g class="tower-center">
+                <!-- Base plate -->
+                <polygon points="210,210 250,190 290,210 250,230" fill="rgba(0, 212, 255, 0.15)" stroke="#00d4ff" stroke-width="1.5" />
+                <!-- Main processors columns -->
+                <polygon points="220,210 220,140 250,120 250,190" fill="url(#server-rack-gradient-head)" stroke="#00d4ff" stroke-width="1" />
+                <polygon points="250,190 250,120 280,140 280,210" fill="rgba(6, 18, 36, 0.95)" stroke="#00d4ff" stroke-width="1" />
+                <!-- Top plate -->
+                <polygon points="220,140 250,120 280,140 250,160" fill="rgba(0, 212, 255, 0.3)" stroke="#00d4ff" stroke-width="1.5" />
+                <!-- Pulsing AI glowing core -->
+                <circle cx="250" cy="140" r="8" fill="#00ffcc" filter="url(#neon-glow-filter-head)" class="router-core-pulse" />
+                
+                <!-- Floating Info Panel -->
+                <g transform="translate(250, 85)">
+                  <rect x="-60" y="-18" width="120" height="26" rx="6" fill="rgba(4, 13, 26, 0.95)" stroke="#00d4ff" stroke-width="1.2" />
+                  <text x="0" y="-6" font-family="'Space Grotesk', sans-serif" font-size="7.5" font-weight="bold" fill="#ffffff" text-anchor="middle">ARBIPRO AI ENGINE</text>
+                  <text x="0" y="4" font-family="'Space Mono', monospace" font-size="6" font-weight="bold" fill="#00ffcc" text-anchor="middle">LATENCY: 14ms | ONLINE</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+          
+          <!-- Layer 4: Interactive Cyber Cloud details (Depth 0.6) -->
+          <div class="parallax-layer" data-depth="0.6">
+            <svg viewBox="0 0 500 460" width="100%" height="100%">
+              <defs>
+                <filter id="neon-glow-purple">
+                  <feGaussianBlur stdDeviation="5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <!-- Floating tech nodes -->
+              <circle cx="160" cy="120" r="3.5" fill="rgba(0, 212, 255, 0.6)" filter="url(#neon-glow-purple)" />
+              <line x1="160" y1="120" x2="190" y2="105" stroke="rgba(0, 212, 255, 0.25)" stroke-width="1" />
+              <circle cx="190" cy="105" r="2.5" fill="rgba(0, 255, 204, 0.6)" />
+              
+              <circle cx="340" cy="120" r="3.5" fill="rgba(255, 95, 164, 0.6)" filter="url(#neon-glow-purple)" />
+              <line x1="340" y1="120" x2="310" y2="105" stroke="rgba(255, 95, 164, 0.25)" stroke-width="1" />
+              <circle cx="310" cy="105" r="2.5" fill="rgba(0, 212, 255, 0.6)" />
+              
+              <!-- Floating Glass Network Badge -->
+              <g transform="translate(250, 385)">
+                <rect x="-55" y="-13" width="110" height="20" rx="10" fill="rgba(8, 22, 45, 0.7)" stroke="rgba(0, 212, 255, 0.25)" stroke-width="1" />
+                <circle cx="-42" cy="-3" r="3" fill="#00f5a0" />
+                <text x="12" y="1" font-family="'Space Mono', monospace" font-size="6.5" font-weight="bold" fill="#00f5a0" letter-spacing="1">YIELD SPREAD: +3.2%</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INVESTMENT PATH ═══ -->
+<section class="path-section" id="about">
+  <div class="max-w">
+    <div class="section-label">HOW IT WORKS</div>
+    <div class="section-title reveal">Your <span class="grad">Investment Path</span></div>
+    <div class="section-sub reveal">From account creation to daily profit withdrawals in 5 seamless steps. Everything is automated — just watch the balance grow.</div>
+    
+    <div class="path-grid-3way">
+      
+      <!-- COLUMN 1: 3D HOLOGRAPHIC live trading tickers console -->
+      <div class="ticker-console-wrap reveal">
+        <div style="font-family:'Space Mono', monospace; font-size:0.65rem; color:var(--cyan); letter-spacing:1px; margin-bottom:4px; font-weight:700;">HOLOGRAPHIC LEDGER ENGINE</div>
+        
+        <div class="tc holographic-card" id="tc-btc">
+          <div class="hologram-beacon"></div>
+          <div class="tc-ico" style="background:linear-gradient(135deg,#f7931a,#ffb347)">BTC</div>
+          <div class="tc-info">
+            <div class="tc-name">Bitcoin</div>
+            <div class="tc-price" id="btcP">$67,842</div>
+          </div>
+          <div class="tc-right">
+            <div class="tc-arb">Arb Spread</div>
+            <div class="tc-spread" id="btcArb">+3.2%</div>
+          </div>
+        </div>
+        
+        <div class="tc holographic-card" id="tc-eth">
+          <div class="hologram-beacon"></div>
+          <div class="tc-ico" style="background:linear-gradient(135deg,#627eea,#a78bfa)">ETH</div>
+          <div class="tc-info">
+            <div class="tc-name">Ethereum</div>
+            <div class="tc-price" id="ethP">$3,421</div>
+          </div>
+          <div class="tc-right">
+            <div class="tc-arb">Arb Spread</div>
+            <div class="tc-spread" id="ethArb">+2.8%</div>
+          </div>
+        </div>
+        
+        <div class="tc holographic-card" id="tc-bnb">
+          <div class="hologram-beacon"></div>
+          <div class="tc-ico" style="background:linear-gradient(135deg,#f3ba2f,#ffe066)">BNB</div>
+          <div class="tc-info">
+            <div class="tc-name">BNB Chain</div>
+            <div class="tc-price" id="bnbP">$412.55</div>
+          </div>
+          <div class="tc-right">
+            <div class="tc-arb">Arb Spread</div>
+            <div class="tc-spread" id="bnbArb">+1.9%</div>
+          </div>
+        </div>
+        
+        <div class="tc holographic-card" id="tc-sol">
+          <div class="hologram-beacon"></div>
+          <div class="tc-ico" style="background:linear-gradient(135deg,#9945ff,#14f195)">SOL</div>
+          <div class="tc-info">
+            <div class="tc-name">Solana</div>
+            <div class="tc-price" id="solP">$168.20</div>
+          </div>
+          <div class="tc-right">
+            <div class="tc-arb">Arb Spread</div>
+            <div class="tc-spread" id="solArb">+4.1%</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- COLUMN 2: CARTOON MASCOT "ROBO-ARBI" SYSTEM ASSISTANT PANEL -->
+      <div class="mascot-display-wrap reveal">
+        <!-- neon speech bubble -->
+        <div class="speech-bubble-neon" id="mascot-speech-bubble">
+          Greetings! I am <span class="speech-highlight">Robo-Arbi</span>, your AI assistant. Click any step on the right to explore how our automated pipeline delivers quantitative returns.
+        </div>
+        
+        <!-- mascot vector drawing -->
+        <svg class="robo-arbi-svg" viewBox="0 0 200 240" width="180" height="216">
+          <defs>
+            <linearGradient id="robo-body" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0e2448" />
+              <stop offset="100%" stop-color="#051226" />
+            </linearGradient>
+            <linearGradient id="robo-screen" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#020914" />
+              <stop offset="100%" stop-color="#0a1931" />
+            </linearGradient>
+            <linearGradient id="neon-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00d4ff" />
+              <stop offset="100%" stop-color="#00ffcc" />
+            </linearGradient>
+            <filter id="neon-glow-filter-mascot" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          
+          <!-- floating shadow -->
+          <ellipse cx="100" cy="225" rx="45" ry="8" fill="rgba(0, 0, 0, 0.4)" class="robo-shadow" />
+          
+          <!-- floating character group -->
+          <g class="robo-float">
+            <!-- Antenna -->
+            <rect x="97" y="25" width="6" height="25" fill="#1e3e6b" rx="3" />
+            <circle cx="100" cy="20" r="8" fill="#00ffcc" class="robo-antenna-glow" filter="url(#neon-glow-filter-mascot)" />
+            
+            <!-- Ears -->
+            <rect x="34" y="80" width="12" height="24" fill="#1a3b66" rx="6" />
+            <rect x="154" y="80" width="12" height="24" fill="#1a3b66" rx="6" />
+            <circle cx="40" cy="92" r="3" fill="#00d4ff" />
+            <circle cx="160" cy="92" r="3" fill="#00d4ff" />
+            
+            <!-- Neck -->
+            <rect x="85" y="125" width="30" height="15" fill="#152e52" rx="3" />
+            
+            <!-- Head Container -->
+            <rect x="42" y="45" width="116" height="88" fill="url(#robo-body)" stroke="#1e3e6b" stroke-width="2" rx="20" />
+            <!-- Face Screen glass -->
+            <rect x="52" y="55" width="96" height="68" fill="url(#robo-screen)" stroke="rgba(0, 212, 255, 0.2)" stroke-width="1.5" rx="12" />
+            
+            <!-- dynamic eyes container -->
+            <!-- 0. IDLE FACE SCREEN STATE -->
+            <g id="face-eyes-idle">
+              <ellipse cx="78" cy="88" rx="8" ry="12" fill="#00ffcc" class="robo-eye-left" filter="url(#neon-glow-filter-mascot)" />
+              <ellipse cx="122" cy="88" rx="8" ry="12" fill="#00ffcc" class="robo-eye-right" filter="url(#neon-glow-filter-mascot)" />
+              <path d="M 94 102 Q 100 106 106 102" stroke="#00ffcc" stroke-width="2" stroke-linecap="round" fill="none" />
+            </g>
+            
+            <!-- 1. STEP 1 FACE SCREEN STATE (Security / Keys) -->
+            <g id="face-eyes-step1" style="display:none;">
+              <circle cx="78" cy="88" r="9" stroke="#00f5a0" stroke-width="2" fill="none" filter="url(#neon-glow-filter-mascot)" />
+              <path d="M 78 84 L 78 92" stroke="#00f5a0" stroke-width="2" stroke-linecap="round" />
+              <circle cx="122" cy="88" r="9" stroke="#00f5a0" stroke-width="2" fill="none" filter="url(#neon-glow-filter-mascot)" />
+              <path d="M 122 84 L 122 92" stroke="#00f5a0" stroke-width="2" stroke-linecap="round" />
+            </g>
+            
+            <!-- 2. STEP 2 FACE SCREEN STATE (AI Scan Radar) -->
+            <g id="face-eyes-step2" style="display:none;">
+              <circle cx="78" cy="88" r="12" stroke="#00d4ff" stroke-width="1.5" stroke-dasharray="6 4" fill="none" filter="url(#neon-glow-filter-mascot)" />
+              <circle cx="78" cy="88" r="3.5" fill="#00d4ff" />
+              <circle cx="122" cy="88" r="12" stroke="#00d4ff" stroke-width="1.5" stroke-dasharray="6 4" fill="none" filter="url(#neon-glow-filter-mascot)" />
+              <circle cx="122" cy="88" r="3.5" fill="#00d4ff" />
+            </g>
+            
+            <!-- 3. STEP 3 FACE SCREEN STATE (Trade Exec Loop) -->
+            <g id="face-eyes-step3" style="display:none;">
+              <path d="M 68 88 A 10 10 0 0 1 88 88" stroke="#ffb347" stroke-width="2.5" stroke-linecap="round" fill="none" filter="url(#neon-glow-filter-mascot)" />
+              <path d="M 88 88 L 84 84 M 88 88 L 84 92" stroke="#ffb347" stroke-width="2.5" stroke-linecap="round" fill="none" />
+              <path d="M 112 88 A 10 10 0 0 1 132 88" stroke="#ffb347" stroke-width="2.5" stroke-linecap="round" fill="none" filter="url(#neon-glow-filter-mascot)" />
+              <path d="M 132 88 L 128 84 M 132 88 L 128 92" stroke="#ffb347" stroke-width="2.5" stroke-linecap="round" fill="none" />
+            </g>
+            
+            <!-- 4. STEP 4 FACE SCREEN STATE (Profit Columns) -->
+            <g id="face-eyes-step4" style="display:none;">
+              <rect x="70" y="85" width="4" height="12" fill="#00ffcc" filter="url(#neon-glow-filter-mascot)" />
+              <rect x="76" y="78" width="4" height="19" fill="#00ffcc" filter="url(#neon-glow-filter-mascot)" />
+              <rect x="82" y="72" width="4" height="25" fill="#00ffcc" filter="url(#neon-glow-filter-mascot)" />
+              <rect x="114" y="85" width="4" height="12" fill="#00ffcc" filter="url(#neon-glow-filter-mascot)" />
+              <rect x="120" y="78" width="4" height="19" fill="#00ffcc" filter="url(#neon-glow-filter-mascot)" />
+              <rect x="126" y="72" width="4" height="25" fill="#00ffcc" filter="url(#neon-glow-filter-mascot)" />
+            </g>
+            
+            <!-- 5. STEP 5 FACE SCREEN STATE (Happy curve eyes) -->
+            <g id="face-eyes-step5" style="display:none;">
+              <path d="M 68 92 Q 78 76 88 92" stroke="#00f5a0" stroke-width="4.5" stroke-linecap="round" fill="none" filter="url(#neon-glow-filter-mascot)" />
+              <path d="M 112 92 Q 122 76 132 92" stroke="#00f5a0" stroke-width="4.5" stroke-linecap="round" fill="none" filter="url(#neon-glow-filter-mascot)" />
+              <path d="M 94 105 Q 100 114 106 105" stroke="#00f5a0" stroke-width="2.5" stroke-linecap="round" fill="none" />
+            </g>
+            
+            <!-- Body -->
+            <rect x="66" y="140" width="68" height="60" fill="url(#robo-body)" stroke="#1e3e6b" stroke-width="2" rx="16" />
+            <!-- Chest Screen badge -->
+            <circle cx="100" cy="168" r="14" fill="#020914" stroke="rgba(0, 212, 255, 0.2)" stroke-width="1.5" />
+            <polygon points="100,158 108,168 100,178 92,168" fill="#00d4ff" filter="url(#neon-glow-filter-mascot)" />
+            
+            <!-- floating arms -->
+            <g class="robo-arm-left">
+              <circle cx="53" cy="155" r="7" fill="#152e52" />
+              <path d="M 50 155 Q 30 170 42 195" stroke="#1e3e6b" stroke-width="6" stroke-linecap="round" fill="none" />
+              <circle cx="42" cy="195" r="4.5" fill="#00ffcc" filter="url(#neon-glow-filter-mascot)" />
+            </g>
+            <g class="robo-arm-right">
+              <circle cx="147" cy="155" r="7" fill="#152e52" />
+              <path d="M 150 155 Q 170 170 158 195" stroke="#1e3e6b" stroke-width="6" stroke-linecap="round" fill="none" />
+              <circle cx="158" cy="195" r="4.5" fill="#00ffcc" filter="url(#neon-glow-filter-mascot)" />
+            </g>
+          </g>
+        </svg>
+      </div>
+      
+      <!-- COLUMN 3: THE 5-STEP INVESTMENT PATH -->
+      <div class="path-steps reveal">
+        <div class="path-step active" onclick="setActive(this)">
+          <div class="step-num">01</div>
+          <div class="step-text"><h4>Create Your Account</h4><p>Register in 60 seconds, secure with 2FA & cold encryption</p></div>
+          <div class="step-arr">→</div>
+        </div>
+        <div class="path-step" onclick="setActive(this)">
+          <div class="step-num">02</div>
+          <div class="step-text"><h4>AI Scans Opportunities</h4><p>Algorithms monitor 40+ exchanges 24/7 in real time</p></div>
+          <div class="step-arr">→</div>
+        </div>
+        <div class="path-step" onclick="setActive(this)">
+          <div class="step-num">03</div>
+          <div class="step-text"><h4>Automated Trade Execution</h4><p>Bot buys low on one exchange, sells high on another</p></div>
+          <div class="step-arr">→</div>
+        </div>
+        <div class="path-step" onclick="setActive(this)">
+          <div class="step-num">04</div>
+          <div class="step-text"><h4>Daily Profit Reports</h4><p>Transparent breakdown of every trade and your earnings</p></div>
+          <div class="step-arr">→</div>
+        </div>
+        <div class="path-step" onclick="setActive(this)">
+          <div class="step-num">05</div>
+          <div class="step-text"><h4>Instant Withdrawals</h4><p>Withdraw profits anytime — processed in minutes, 24/7</p></div>
+          <div class="step-arr">→</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="faq-section" id="faq">
+  <div class="max-w">
+    <div class="section-label">COMMON QUESTIONS</div>
+    <div class="section-title reveal">Frequently Asked <span class="grad">Questions</span></div>
+    <div class="section-sub reveal">Everything you need to know about crypto arbitrage and how ArbiPro puts it to work for you.</div>
+    <div class="faq-list reveal">
+      <div class="faq-item open">
+        <div class="faq-q" onclick="toggleFAQ(this)">What is cryptocurrency arbitrage and how do you profit from it?<div class="faq-tog">+</div></div>
+        <div class="faq-ans">Crypto arbitrage exploits the fact that the same asset trades at different prices across exchanges simultaneously. When Bitcoin is $67,500 on Exchange A and $67,850 on Exchange B, ArbiPro's AI buys on A and sells on B in the same instant, capturing the $350 spread as pure profit. Our system executes thousands of these micro-trades per day across 40+ exchanges.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">How much capital do I need to start?<div class="faq-tog">+</div></div>
+        <div class="faq-ans">The minimum investment is $100 USDT. There is no maximum limit — larger positions generate proportionally larger absolute returns while the percentage yield remains consistent. Our bots work equally effectively at any investment size.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">When and how can I withdraw my profits?<div class="faq-tog">+</div></div>
+        <div class="faq-ans">Profits can be withdrawn at any time, every day of the year, with no lock-up periods. The minimum withdrawal is $10 USDT and all requests are processed automatically within minutes. Your earnings are yours the moment they're credited — no delays, no bank holds.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">Is there a fixed investment period?<div class="faq-tog">+</div></div>
+        <div class="faq-ans">No fixed term. Your capital works for you continuously and can be withdrawn at any time. For principal withdrawals over $10,000, we request 48 hours notice to ensure optimal liquidity management. Earnings can always be withdrawn immediately.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">Is crypto arbitrage legal?<div class="faq-tog">+</div></div>
+        <div class="faq-ans">Yes — cryptocurrency arbitrage is fully legal and standard in all financial markets. It is the activity of buying an asset at a lower price in one marketplace and selling it at a higher price in another. This actually improves market efficiency by aligning prices and increasing global liquidity across independent venues.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">How does the $3M Insurance Shield protect my deposit?<div class="faq-tog">+</div></div>
+        <div class="faq-ans">Our dedicated $3M USDT Insurance Shield is held in a multisig cold storage vault, funded directly by the platform's 20% operating revenue. It serves as an absolute guarantee for investor deposits. If any transaction experiences exchange failures, network blackouts, or unexpected route slippage, the loss is covered in full instantly, returning your initial deposit.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-cta reveal">
+    <h3>Ready to Maximize Your Crypto Spreads?</h3>
+    <p>Join over 24,000 active investors generating institutional-grade yields on auto-pilot.</p>
+    <div class="footer-cta-btns">
+      <button class="btn-primary" onclick="alert('Get Started')">Get Started →</button>
+      <button class="btn-outline" onclick="window.location.href='invest.html'">Calculate Earnings</button>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo-link"><div class="logo">ArbiPro</div></a>
+      <p>Next-generation machine learning arbitrage system executing thousands of automated low-risk trades every second.</p>
+      <div class="soc-icons">
+        <a class="soc-icon" href="#">𝕏</a>
+        <a class="soc-icon" href="#">Telegram</a>
+        <a class="soc-icon" href="#">Discord</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <a href="index.html">Live Engine</a>
+      <a href="invest.html">Invest Plans</a>
+      <a href="partners.html">Partnership</a>
+      <a href="transactions.html">Live Ledger</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About Company</a>
+      <a href="about.html#why">Why Us</a>
+      <a href="documents.html">Documents</a>
+      <a href="contact.html">Contacts</a>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <a href="learn.html">System Guide</a>
+      <a href="learn.html#about">How it works</a>
+      <a href="learn.html#faq">FAQ Panel</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 ArbiPro. All rights reserved. Premium Crypto Arbitrage Systems.</div>
+    <div style="display:flex;gap:20px;"><a href="#" style="color:inherit;text-decoration:none;">Privacy Policy</a><a href="#" style="color:inherit;text-decoration:none;">Terms of Service</a></div>
+  </div>
+</footer>
+
+<script>
+/* ─── 1. DYNAMIC NEON CONSTELLATION NODE NETWORK BACKDROP ─── */
+const canvas = document.getElementById('bg-canvas-3d');
+const ctx = canvas.getContext('2d');
+
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+});
+
+const particles = [];
+const particleCount = window.innerWidth < 768 ? 45 : 100;
+const connectionDist = 125; // max distance to draw line
+const mouseRadius = 180;    // radius of mouse gravity
+
+for (let i = 0; i < particleCount; i++) {
+  particles.push({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    vx: (Math.random() - 0.5) * 0.45,
+    vy: (Math.random() - 0.5) * 0.45,
+    size: Math.random() * 2 + 1.2,
+    color: Math.random() > 0.5 ? 'rgba(0, 212, 255,' : 'rgba(0, 255, 204,',
+    alpha: Math.random() * 0.5 + 0.4
+  });
+}
+
+let mX = 0, mY = 0;
+let mActive = false;
+let targetScrollY = window.scrollY;
+let currentScrollY = window.scrollY;
+
+window.addEventListener('mousemove', (e) => {
+  mX = e.clientX;
+  mY = e.clientY;
+  mActive = true;
+});
+
+window.addEventListener('mouseleave', () => {
+  mActive = false;
+});
+
+window.addEventListener('scroll', () => {
+  targetScrollY = window.scrollY;
+});
+
+function animateCanvas() {
+  ctx.clearRect(0, 0, width, height);
+  
+  // Smooth scroll interpolation
+  currentScrollY += (targetScrollY - currentScrollY) * 0.08;
+  const deltaScroll = targetScrollY - currentScrollY;
+  
+  for (let i = 0; i < particleCount; i++) {
+    const p = particles[i];
+    
+    // Smooth scroll physics impact (drifts particles slightly on scroll)
+    p.y += p.vy - deltaScroll * 0.02;
+    p.x += p.vx;
+    
+    // Wrap around boundaries
+    if (p.x < 0) p.x = width;
+    if (p.x > width) p.x = 0;
+    if (p.y < 0) p.y = height;
+    if (p.y > height) p.y = 0;
+    
+    // Mouse Gravitational Attraction
+    if (mActive) {
+      const dx = mX - p.x;
+      const dy = (mY + window.scrollY) - (p.y + currentScrollY); // adjust for scroll
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      
+      if (dist < mouseRadius) {
+        // pull towards mouse
+        const force = (mouseRadius - dist) / mouseRadius;
+        p.x += (dx / dist) * force * 0.65;
+        // keep inside canvas Y
+        const newY = p.y + ((dy - window.scrollY) / dist) * force * 0.65;
+        if (newY >= 0 && newY <= height) {
+          p.y = newY;
+        }
+      }
+    }
+    
+    // Draw Node
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = p.color + p.alpha + ')';
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = 'rgba(0, 212, 255, 0.4)';
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    
+    // Connections
+    for (let j = i + 1; j < particleCount; j++) {
+      const p2 = particles[j];
+      const dx = p.x - p2.x;
+      const dy = p.y - p2.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      
+      if (dist < connectionDist) {
+        // alpha drops as distance increases
+        const alpha = (1 - dist / connectionDist) * 0.16;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.strokeStyle = `rgba(0, 212, 255, ${alpha})`;
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
+      }
+    }
+  }
+  
+  requestAnimationFrame(animateCanvas);
+}
+animateCanvas();
+
+/* ─── 2. PREMIUM MOUSE 3D TILT ENGINE ─── */
+const tiltTargets = document.querySelectorAll('.faq-item, .tc, .mascot-display-wrap');
+
+tiltTargets.forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    
+    const rotateY = ((x - centerX) / centerX) * 5;
+    const rotateX = -((y - centerY) / centerY) * 5;
+    
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+    
+    const pctX = (x / rect.width) * 100;
+    const pctY = (y / rect.height) * 100;
+    card.style.backgroundImage = `radial-gradient(circle at ${pctX}% ${pctY}%, rgba(0,212,255,0.05) 0%, transparent 65%), linear-gradient(135deg, rgba(8,22,45,0.45) 0%, rgba(5,15,30,0.55) 100%)`;
+  });
+  
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+    card.style.backgroundImage = '';
+  });
+});
+
+/* ─── 2b. PREMIUM MULTI-PLANE 3D PARALLAX MOUSE TILT ENGINE FOR HERO ─── */
+const parallaxViewport = document.getElementById('parallax-viewport');
+const parallaxContainer = document.querySelector('.parallax-container');
+const parallaxLayers = document.querySelectorAll('.parallax-layer');
+
+if (parallaxViewport && parallaxContainer) {
+  parallaxViewport.addEventListener('mousemove', (e) => {
+    const rect = parallaxViewport.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    
+    // Overall container tilt rotation limits
+    const rotateY = ((x - centerX) / centerX) * 15;
+    const rotateX = -((y - centerY) / centerY) * 15;
+    
+    parallaxContainer.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    
+    // Independent multi-plane translations based on data-depth factors
+    parallaxLayers.forEach(layer => {
+      const depth = parseFloat(layer.getAttribute('data-depth')) || 0.4;
+      const moveX = ((x - centerX) / centerX) * (depth * 25);
+      const moveY = ((y - centerY) / centerY) * (depth * 25);
+      layer.style.transform = `translate3d(${moveX}px, ${moveY}px, ${depth * 30}px)`;
+    });
+  });
+  
+  parallaxViewport.addEventListener('mouseleave', () => {
+    parallaxContainer.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
+    parallaxLayers.forEach(layer => {
+      const depth = parseFloat(layer.getAttribute('data-depth')) || 0.4;
+      layer.style.transform = `translate3d(0px, 0px, ${depth * 20}px)`;
+    });
+  });
+}
+
+/* ─── 3. DYNAMIC SCROLL REVEAL (INTERSECTION OBSERVER) ─── */
+const revealOpts = {
+  root: null,
+  threshold: 0.1,
+  rootMargin: '0px 0px -40px 0px'
+};
+
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, revealOpts);
+
+document.querySelectorAll('.reveal').forEach(item => {
+  revealObserver.observe(item);
+});
+
+/* ─── 4. ANTIGRAVITY CURSOR PARTICLES FOR PAGE HEADER ─── */
+const cursorCanvas = document.getElementById('cursor-canvas');
+const cursorCtx = cursorCanvas.getContext('2d');
+const heroSection = document.getElementById('home');
+
+let cWidth = cursorCanvas.width = heroSection.clientWidth;
+let cHeight = cursorCanvas.height = heroSection.clientHeight;
+
+window.addEventListener('resize', () => {
+  cWidth = cursorCanvas.width = heroSection.clientWidth;
+  cHeight = cursorCanvas.height = heroSection.clientHeight;
+});
+
+const cursorParticles = [];
+
+heroSection.addEventListener('mousemove', (e) => {
+  const rect = heroSection.getBoundingClientRect();
+  const mouseX = e.clientX - rect.left;
+  const mouseY = e.clientY - rect.top;
+  for (let i = 0; i < 2; i++) {
+    cursorParticles.push({
+      x: mouseX,
+      y: mouseY,
+      vx: (Math.random() - 0.5) * 1.6,
+      vy: -Math.random() * 1.2 - 0.6,
+      size: Math.random() * 4 + 2,
+      color: Math.random() > 0.5 ? 'rgba(0, 212, 255,' : 'rgba(0, 255, 204,',
+      alpha: 1
+    });
+  }
+});
+
+heroSection.addEventListener('click', (e) => {
+  const rect = heroSection.getBoundingClientRect();
+  const mouseX = e.clientX - rect.left;
+  const mouseY = e.clientY - rect.top;
+  for (let i = 0; i < 15; i++) {
+    cursorParticles.push({
+      x: mouseX,
+      y: mouseY,
+      vx: (Math.random() - 0.5) * 4.5,
+      vy: -Math.random() * 3.5 - 1.2,
+      size: Math.random() * 5 + 3,
+      color: Math.random() > 0.5 ? 'rgba(0, 212, 255,' : 'rgba(0, 255, 204,',
+      alpha: 1
+    });
+  }
+});
+
+function animateCursor() {
+  cursorCtx.clearRect(0, 0, cWidth, cHeight);
+  
+  for (let i = cursorParticles.length - 1; i >= 0; i--) {
+    const p = cursorParticles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy -= 0.04;
+    p.alpha -= 0.022;
+    
+    if (p.alpha <= 0) {
+      cursorParticles.splice(i, 1);
+      continue;
+    }
+    
+    cursorCtx.beginPath();
+    cursorCtx.arc(p.x, p.y, p.size * p.alpha, 0, Math.PI * 2);
+    cursorCtx.fillStyle = p.color + p.alpha + ')';
+    cursorCtx.shadowBlur = 10;
+    cursorCtx.shadowColor = 'rgba(0, 212, 255, 0.4)';
+    cursorCtx.fill();
+    cursorCtx.shadowBlur = 0;
+  }
+  
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+/* ─── 5. INTERACTIVE INVESTMENT PATH SELECTION & MASCOT ANIMATIONS ─── */
+const mascotSpeechBubble = document.getElementById('mascot-speech-bubble');
+
+const stepMascotTriggers = {
+  "01": {
+    speech: "Excellent choice! To begin, register your <span class='speech-highlight'>secure account</span> in 60 seconds. We utilize AES-256 encryption and multi-factor authentication (2FA) to keep your funds ironclad.",
+    eyesId: "face-eyes-step1"
+  },
+  "02": {
+    speech: "Our advanced neural network continuously scans <span class='speech-highlight'>40+ exchanges globally 24/7</span>, detecting and calculating risk-free price inefficiencies across thousands of pairs.",
+    eyesId: "face-eyes-step2"
+  },
+  "03": {
+    speech: "Arbitrage in action! The moment an opportunity is found, our automated bots buy low on Exchange A and sell high on Exchange B, completing the loop in <span class='speech-highlight'>0.04 seconds</span>.",
+    eyesId: "face-eyes-step3"
+  },
+  "04": {
+    speech: "We believe in transparency. You'll receive instant <span class='speech-highlight'>micro-settlement reports</span> outlining the exact volume traded, routing paths, and your credited pool share.",
+    eyesId: "face-eyes-step4"
+  },
+  "05": {
+    speech: "Withdraw your profits at any time with <span class='speech-highlight'>zero lockups</span>. Requests are processed automatically via cold-vault channels in under 15 minutes, 24/7.",
+    eyesId: "face-eyes-step5"
+  }
+};
+
+function setActive(elem) {
+  document.querySelectorAll('.path-step').forEach(step => {
+    step.classList.remove('active');
+  });
+  elem.classList.add('active');
+  
+  const stepNum = elem.querySelector('.step-num').innerText;
+  const trigger = stepMascotTriggers[stepNum];
+  
+  if (trigger) {
+    // Update speech bubble text with slick fade transition
+    if (mascotSpeechBubble) {
+      mascotSpeechBubble.style.opacity = '0';
+      mascotSpeechBubble.style.transform = 'translateY(-10px)';
+      setTimeout(() => {
+        mascotSpeechBubble.innerHTML = trigger.speech;
+        mascotSpeechBubble.style.opacity = '1';
+        mascotSpeechBubble.style.transform = 'translateY(0)';
+      }, 200);
+    }
+    
+    // Switch Mascot Eyes Expression vectors
+    const eyeGroups = ["face-eyes-idle", "face-eyes-step1", "face-eyes-step2", "face-eyes-step3", "face-eyes-step4", "face-eyes-step5"];
+    eyeGroups.forEach(id => {
+      const g = document.getElementById(id);
+      if (g) g.style.display = 'none';
+    });
+    const targetGroup = document.getElementById(trigger.eyesId);
+    if (targetGroup) targetGroup.style.display = 'block';
+  }
+}
+
+/* ─── 6. INTERACTIVE FAQ ACCORDION PANEL ─── */
+function toggleFAQ(element) {
+  const item = element.parentElement;
+  const wasOpen = item.classList.contains('open');
+  
+  document.querySelectorAll('.faq-list .faq-item').forEach(faq => {
+    faq.classList.remove('open');
+    faq.querySelector('.faq-ans').style.maxHeight = '0';
+    faq.querySelector('.faq-ans').style.paddingBottom = '0';
+  });
+  
+  if (!wasOpen) {
+    item.classList.add('open');
+    const answer = item.querySelector('.faq-ans');
+    answer.style.maxHeight = '200px';
+    answer.style.paddingBottom = '20px';
+  }
+}
+
+/* ─── 7. SIMULATE PATH TICKERS ─── */
+setInterval(() => {
+  const btcChgVal = (Math.random() - 0.48) * 45;
+  const btcElem = document.getElementById('btcP');
+  if (btcElem) {
+    let currentBtc = parseFloat(btcElem.innerText.replace('$', '').replace(',', ''));
+    let newBtc = currentBtc + btcChgVal;
+    btcElem.innerText = '$' + newBtc.toLocaleString(undefined, {minimumFractionDigits:0, maximumFractionDigits:0});
+  }
+  
+  const ethChgVal = (Math.random() - 0.48) * 3;
+  const ethElem = document.getElementById('ethP');
+  if (ethElem) {
+    let currentEth = parseFloat(ethElem.innerText.replace('$', '').replace(',', ''));
+    let newEth = currentEth + ethChgVal;
+    ethElem.innerText = '$' + newEth.toLocaleString(undefined, {minimumFractionDigits:0, maximumFractionDigits:0});
+  }
+}, 2000);
+</script>
+
+</body>
+</html>

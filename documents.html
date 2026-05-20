@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documents & Compliance — ArbiPro</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Interactive 3D Background Canvas -->
+<canvas id="bg-canvas-3d"></canvas>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="logo-link"><div class="logo">ArbiPro</div></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    
+    <!-- Dropdown: About us -->
+    <div class="dropdown">
+      <div class="dropdown-trigger">About us</div>
+      <div class="dropdown-menu">
+        <a href="about.html" class="dropdown-item">About company</a>
+        <a href="about.html#why" class="dropdown-item">Why us</a>
+        <a href="transactions.html" class="dropdown-item">Arbitration transactions</a>
+        <a href="documents.html" class="dropdown-item">Documents</a>
+      </div>
+    </div>
+    
+    <a href="invest.html">Invest</a>
+    <a href="partners.html">For partners</a>
+    
+    <!-- Dropdown: Learn -->
+    <div class="dropdown">
+      <div class="dropdown-trigger">Learn</div>
+      <div class="dropdown-menu">
+        <a href="learn.html" class="dropdown-item">Guide</a>
+        <a href="learn.html#about" class="dropdown-item">About arbitration</a>
+        <a href="learn.html#faq" class="dropdown-item">FAQ</a>
+      </div>
+    </div>
+    
+    <a href="contact.html">Contacts</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-outline" onclick="alert('Sign In')">Sign In</button>
+    <button class="btn-primary" onclick="alert('Get Started')">Get Started →</button>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-header" id="home" style="position:relative; overflow:hidden;">
+  <!-- Antigravity Cursor Canvas -->
+  <canvas id="cursor-canvas"></canvas>
+  
+  <div class="max-w" style="position:relative; z-index:2;">
+    <div class="section-label">COMPLIANCE & LEGAL</div>
+    <h1 class="section-title reveal">Official <span class="grad">Documentation</span></h1>
+    <p class="section-sub reveal">Download official whitepapers, independent security audits, and regulatory certificates validating our platform.</p>
+  </div>
+</section>
+
+<!-- ═══ DOCUMENTS GRID SECTION ═══ -->
+<section class="docs-section" style="background:var(--deep); padding:90px 48px;">
+  <div class="max-w">
+    <div class="doc-grid">
+      <!-- Card 1 -->
+      <div class="doc-card reveal">
+        <div class="doc-icon">📄</div>
+        <h3>Whitepaper v2.0</h3>
+        <p>Comprehensive technical design of the Neural Arbitrage network and mathematical liquidity models.</p>
+        <a href="#" class="btn-doc" onclick="event.preventDefault(); alert('Downloading Whitepaper v2.0...')">Download PDF</a>
+      </div>
+      
+      <!-- Card 2 -->
+      <div class="doc-card reveal">
+        <div class="doc-icon">🛡️</div>
+        <h3>Security Audit Report</h3>
+        <p>Full smart contract and infrastructure audit executed by CertiK & Hacken with 99.8% safety rating.</p>
+        <a href="#" class="btn-doc" onclick="event.preventDefault(); alert('Downloading Security Audit Report...')">Download PDF</a>
+      </div>
+      
+      <!-- Card 3 -->
+      <div class="doc-card reveal">
+        <div class="doc-icon">🏛️</div>
+        <h3>Company Registry</h3>
+        <p>Official UK company registration certificate and articles of incorporation for ArbiPro Systems Ltd.</p>
+        <a href="#" class="btn-doc" onclick="event.preventDefault(); alert('Downloading Certificate of Incorporation...')">Download PDF</a>
+      </div>
+      
+      <!-- Card 4 -->
+      <div class="doc-card reveal">
+        <div class="doc-icon">⚖️</div>
+        <h3>Insurance Fund Rules</h3>
+        <p>Detailed legal guidelines for the protection of capital and the active $3,000,000 USDT insurance fund.</p>
+        <a href="#" class="btn-doc" onclick="event.preventDefault(); alert('Downloading Insurance Terms...')">Download PDF</a>
+      </div>
+      
+      <!-- Card 5 -->
+      <div class="doc-card reveal">
+        <div class="doc-icon">🔌</div>
+        <h3>API Specifications</h3>
+        <p>Full technical developer guides to integrate custom trading algorithms and liquidity pools with our desk.</p>
+        <a href="#" class="btn-doc" onclick="event.preventDefault(); alert('Downloading API Documentation...')">Download PDF</a>
+      </div>
+      
+      <!-- Card 6 -->
+      <div class="doc-card reveal">
+        <div class="doc-icon">📊</div>
+        <h3>Financial Audit 2025</h3>
+        <p>Verified annual summary of transaction volumes, network spread metrics, and global capital reserve ratios.</p>
+        <a href="#" class="btn-doc" onclick="event.preventDefault(); alert('Downloading Financial Audit Report...')">Download PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-cta reveal">
+    <h3>Ready to Maximize Your Crypto Spreads?</h3>
+    <p>Join over 24,000 active investors generating institutional-grade yields on auto-pilot.</p>
+    <div class="footer-cta-btns">
+      <button class="btn-primary" onclick="alert('Get Started')">Get Started →</button>
+      <button class="btn-outline" onclick="window.location.href='invest.html'">Calculate Earnings</button>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo-link"><div class="logo">ArbiPro</div></a>
+      <p>Next-generation machine learning arbitrage system executing thousands of automated low-risk trades every second.</p>
+      <div class="soc-icons">
+        <a class="soc-icon" href="#">𝕏</a>
+        <a class="soc-icon" href="#">Telegram</a>
+        <a class="soc-icon" href="#">Discord</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <a href="index.html">Live Engine</a>
+      <a href="invest.html">Invest Plans</a>
+      <a href="partners.html">Partnership</a>
+      <a href="transactions.html">Live Ledger</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About Company</a>
+      <a href="about.html#why">Why Us</a>
+      <a href="documents.html">Documents</a>
+      <a href="contact.html">Contacts</a>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <a href="learn.html">System Guide</a>
+      <a href="learn.html#about">How it works</a>
+      <a href="learn.html#faq">FAQ Panel</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 ArbiPro. All rights reserved. Premium Crypto Arbitrage Systems.</div>
+    <div style="display:flex;gap:20px;"><a href="#" style="color:inherit;text-decoration:none;">Privacy Policy</a><a href="#" style="color:inherit;text-decoration:none;">Terms of Service</a></div>
+  </div>
+</footer>
+
+<script>
+/* ─── 1. CIRCULAR LIQUID MORPH BACKDROP GLASS SHAPE & PHYSICS ─── */
+const canvas = document.getElementById('bg-canvas-3d');
+const ctx = canvas.getContext('2d');
+
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+});
+
+const points = [];
+const numPoints = window.innerWidth < 768 ? 160 : 380;
+
+for (let i = 0; i < numPoints; i++) {
+  const x = (Math.random() - 0.5) * 1600;
+  const y = (Math.random() - 0.5) * 1200;
+  const z = (Math.random() - 0.5) * 60;
+  
+  points.push({
+    t: Math.random() * 100,
+    speed: 0.008 + Math.random() / 180,
+    mx: x,
+    my: y,
+    mz: z,
+    cx: x,
+    cy: y,
+    cz: z,
+    randomRadiusOffset: (Math.random() - 0.5) * 2.8
+  });
+}
+
+let mouseX = 0, mouseY = 0;
+let targetMouseX = 0, targetMouseY = 0;
+let scrollY = 0;
+let targetScrollY = 0;
+let lastMouseMoveTime = Date.now();
+
+window.addEventListener('mousemove', (e) => {
+  targetMouseX = e.clientX - width / 2;
+  targetMouseY = e.clientY - height / 2;
+  lastMouseMoveTime = Date.now();
+});
+
+window.addEventListener('scroll', () => {
+  targetScrollY = window.scrollY;
+});
+
+const FOCAL_LENGTH = 420;
+
+function animateCanvas() {
+  ctx.clearRect(0, 0, width, height);
+  
+  const elapsed = Date.now() / 1000;
+  scrollY += (targetScrollY - scrollY) * 0.08;
+  
+  if (Date.now() - lastMouseMoveTime > 2500) {
+    targetMouseX = Math.sin(elapsed * 0.5) * (width * 0.2);
+    targetMouseY = Math.cos(elapsed * 0.5 * 2) * (height * 0.12);
+  }
+  
+  mouseX += (targetMouseX - mouseX) * 0.05;
+  mouseY += (targetMouseY - mouseY) * 0.05;
+  
+  const globalRotation = elapsed * 0.12;
+  const fluidTime = elapsed * 1.6;
+  
+  for (let i = 0; i < numPoints; i++) {
+    const p = points[i];
+    p.t += p.speed;
+    
+    const projectionFactor = 1 - p.cz / 200;
+    const projectedTargetX = mouseX * projectionFactor;
+    const projectedTargetY = mouseY * projectionFactor;
+    
+    const dx = p.mx - projectedTargetX;
+    const dy = p.my - projectedTargetY;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    
+    let targetX = p.mx;
+    let targetY = p.my;
+    let targetZ = p.mz * 1.2;
+    
+    if (dist < 240) {
+      const angle = Math.atan2(dy, dx) + globalRotation;
+      const morphWobble = Math.sin(angle * 4 + fluidTime) * 16 + 
+                          Math.cos(angle * 2.5 - fluidTime * 1.35) * 11 + 
+                          Math.sin(angle * 7.5 + fluidTime * 0.75) * 4.5;
+      
+      const deviation = p.randomRadiusOffset * (50 / (10 + 0.1));
+      const currentRingRadius = 138 + morphWobble + deviation;
+      
+      targetX = projectedTargetX + currentRingRadius * Math.cos(angle);
+      targetY = projectedTargetY + currentRingRadius * Math.sin(angle);
+      targetZ = p.mz * 1.2 + Math.sin(p.t) * (15 * 1.2);
+    }
+    
+    p.cx += (targetX - p.cx) * 0.06;
+    p.cy += (targetY - p.cy) * 0.06;
+    p.cz += (targetZ - p.cz) * 0.06;
+    
+    const rx = p.cx;
+    const ry = p.cy;
+    const rz = p.cz + 350 + (scrollY * 0.2);
+    
+    const screenX = rx * (FOCAL_LENGTH / rz) + width / 2;
+    const screenY = ry * (FOCAL_LENGTH / rz) + height / 2;
+    
+    if (screenX >= -100 && screenX <= width + 100 && screenY >= -100 && screenY <= height + 100) {
+      const projMouseX = projectedTargetX + width / 2;
+      const projMouseY = projectedTargetY + height / 2;
+      const angleToMouse = Math.atan2(screenY - projMouseY, screenX - projMouseX);
+      
+      const currentDistToMouse = Math.sqrt(Math.pow(p.cx - projectedTargetX, 2) + Math.pow(p.cy - projectedTargetY, 2));
+      const distFromRing = Math.abs(currentDistToMouse - 138);
+      let scaleFactor = 1 - distFromRing / 35;
+      scaleFactor = Math.max(0, Math.min(1, scaleFactor));
+      
+      const pulse = (0.75 + Math.sin(p.t * 3.2) * 0.25 * 0.8) * 2.2;
+      const size = (scaleFactor * 2.5 + 0.6) * pulse * (350 / rz);
+      const capsuleLen = size * 2.4;
+      
+      ctx.beginPath();
+      const cos = Math.cos(angleToMouse);
+      const sin = Math.sin(angleToMouse);
+      
+      ctx.moveTo(screenX - cos * capsuleLen, screenY - sin * capsuleLen);
+      ctx.lineTo(screenX + cos * capsuleLen, screenY + sin * capsuleLen);
+      
+      const alpha = (1 - rz / 1800) * 0.82;
+      
+      if (scaleFactor > 0.05) {
+        ctx.strokeStyle = `rgba(255, 159, 252, ${alpha * (0.4 + scaleFactor * 0.6)})`;
+        ctx.lineWidth = size * 1.1;
+      } else {
+        ctx.strokeStyle = `rgba(0, 212, 255, ${alpha * 0.42})`;
+        ctx.lineWidth = size * 0.55;
+      }
+      ctx.stroke();
+    }
+  }
+  
+  requestAnimationFrame(animateCanvas);
+}
+animateCanvas();
+
+/* ─── 2. PREMIUM MOUSE 3D TILT ENGINE ─── */
+const tiltTargets = document.querySelectorAll('.doc-card');
+
+tiltTargets.forEach(card => {
+  card.classList.add('tilt-card');
+  
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    
+    const rotateY = ((x - centerX) / centerX) * 4;
+    const rotateX = -((y - centerY) / centerY) * 4;
+    
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+    
+    const pctX = (x / rect.width) * 100;
+    const pctY = (y / rect.height) * 100;
+    card.style.backgroundImage = `radial-gradient(circle at ${pctX}% ${pctY}%, rgba(0,212,255,0.06) 0%, transparent 60%), linear-gradient(135deg, rgba(8,22,45,0.72) 0%, rgba(5,15,30,0.85) 100%)`;
+  });
+  
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+    card.style.backgroundImage = '';
+  });
+});
+
+/* ─── 3. DYNAMIC SCROLL REVEAL (INTERSECTION OBSERVER) ─── */
+const revealOpts = {
+  root: null,
+  threshold: 0.1,
+  rootMargin: '0px 0px -40px 0px'
+};
+
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, revealOpts);
+
+document.querySelectorAll('.reveal').forEach(item => {
+  revealObserver.observe(item);
+});
+
+/* ─── 4. ANTIGRAVITY CURSOR PARTICLES FOR PAGE HEADER ─── */
+const cursorCanvas = document.getElementById('cursor-canvas');
+const cursorCtx = cursorCanvas.getContext('2d');
+const heroSection = document.getElementById('home');
+
+let cWidth = cursorCanvas.width = heroSection.clientWidth;
+let cHeight = cursorCanvas.height = heroSection.clientHeight;
+
+window.addEventListener('resize', () => {
+  cWidth = cursorCanvas.width = heroSection.clientWidth;
+  cHeight = cursorCanvas.height = heroSection.clientHeight;
+});
+
+const cursorParticles = [];
+
+heroSection.addEventListener('mousemove', (e) => {
+  const rect = heroSection.getBoundingClientRect();
+  const mouseX = e.clientX - rect.left;
+  const mouseY = e.clientY - rect.top;
+  for (let i = 0; i < 2; i++) {
+    cursorParticles.push({
+      x: mouseX,
+      y: mouseY,
+      vx: (Math.random() - 0.5) * 1.6,
+      vy: -Math.random() * 1.2 - 0.6,
+      size: Math.random() * 4 + 2,
+      color: Math.random() > 0.5 ? 'rgba(0, 212, 255,' : 'rgba(0, 255, 204,',
+      alpha: 1
+    });
+  }
+});
+
+heroSection.addEventListener('click', (e) => {
+  const rect = heroSection.getBoundingClientRect();
+  const mouseX = e.clientX - rect.left;
+  const mouseY = e.clientY - rect.top;
+  for (let i = 0; i < 15; i++) {
+    cursorParticles.push({
+      x: mouseX,
+      y: mouseY,
+      vx: (Math.random() - 0.5) * 4.5,
+      vy: -Math.random() * 3.5 - 1.2,
+      size: Math.random() * 5 + 3,
+      color: Math.random() > 0.5 ? 'rgba(0, 212, 255,' : 'rgba(0, 255, 204,',
+      alpha: 1
+    });
+  }
+});
+
+function animateCursor() {
+  cursorCtx.clearRect(0, 0, cWidth, cHeight);
+  
+  for (let i = cursorParticles.length - 1; i >= 0; i--) {
+    const p = cursorParticles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy -= 0.04;
+    p.alpha -= 0.022;
+    
+    if (p.alpha <= 0) {
+      cursorParticles.splice(i, 1);
+      continue;
+    }
+    
+    cursorCtx.beginPath();
+    cursorCtx.arc(p.x, p.y, p.size * p.alpha, 0, Math.PI * 2);
+    cursorCtx.fillStyle = p.color + p.alpha + ')';
+    cursorCtx.shadowBlur = 10;
+    cursorCtx.shadowColor = 'rgba(0, 212, 255, 0.4)';
+    cursorCtx.fill();
+    cursorCtx.shadowBlur = 0;
+  }
+  
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+</script>
+
+</body>
+</html>
